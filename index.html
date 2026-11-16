@@ -1,0 +1,1045 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e98b9d">
+<title>SmartBuy</title>
+<style>
+:root{
+  --pink:#bd617b;
+  --pink2:#d77f91;
+  --peach:#f0ad98;
+  --light:#fff0ed;
+  --bg:#fff8f4;
+  --ink:#49343b;
+  --muted:#927d82;
+  --line:#f2dce0;
+  --white:#fff;
+  --red:#cf6872;
+  --shadow:0 12px 35px rgba(176,103,122,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#fffaf8;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,var(--pink),var(--peach));color:white;display:grid;place-items:center;font-size:22px;font-weight:800}
+.brand strong{font-size:20px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.nav-label{font-size:10px;color:#b49ba2;font-weight:800;letter-spacing:1.5px;padding:10px 12px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;text-align:left;color:#927d82;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:650;font-size:13px}
+.nav button .ico{width:22px;text-align:center;font-size:17px}
+.nav button.active,.nav button:hover{background:#ffedf0;color:var(--pink)}
+.sidebar-note{margin-top:auto;background:#fff0ed;padding:16px;border-radius:15px;font-size:12px;color:#92747c;line-height:1.55}
+.sidebar-note b{display:block;color:var(--pink);font-size:13px;margin-bottom:5px}
+.main{margin-left:245px;height:100vh;max-height:100vh;padding:25px 35px 20px;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex:none}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:var(--pink);font-weight:800}
+.topbar h1{font-size:24px;margin:5px 0 0}
+.date-pill{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:30px;color:var(--muted);font-size:12px}
+.mobile-head{display:none}
+.page{display:none;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 5px 25px 0;scrollbar-width:thin;scrollbar-color:#e8b7c0 transparent}
+.page.active{display:block;animation:pageIn .25s ease}
+.page::-webkit-scrollbar{width:6px}
+.page::-webkit-scrollbar-thumb{background:#e8b7c0;border-radius:20px}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{background:linear-gradient(120deg,#c66c86,#e89a91 58%,#f3b99a);border-radius:22px;padding:30px 32px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff45;border-radius:50%;right:5%;top:-130px;box-shadow:0 0 0 35px #ffffff12,0 0 0 70px #ffffff09}
+.hero h2{font-size:28px;line-height:1.2;margin:8px 0;max-width:520px}
+.hero p{margin:0;color:#fff5f1;font-size:13px;line-height:1.7;max-width:500px}
+.hero .tag{font-size:10px;letter-spacing:1.4px;font-weight:800;color:#ffe8e6}
+.hero-cta{background:white;color:var(--pink);border:0;border-radius:10px;padding:12px 16px;font-weight:750;font-size:12px;white-space:nowrap;z-index:1}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:25px 0 14px}
+.section-head h2{font-size:17px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(176,103,122,.035)}
+.stat{grid-column:span 3}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{width:36px;height:36px;border-radius:11px;background:var(--light);display:grid;place-items:center;font-size:17px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:23px;margin-top:12px}
+.stat .sub{font-size:11px;color:var(--muted);margin-top:4px}
+.feature{grid-column:span 4;cursor:pointer;transition:.2s}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#e4a7b4}
+.feature-icon{font-size:23px;margin-bottom:13px}
+.feature h3{font-size:14px;margin:0 0 6px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.arrow{float:right;color:var(--pink);font-size:18px}
+.content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}
+.panel-title{font-size:15px;margin:0 0 5px}
+.muted{color:var(--muted);font-size:12px}
+.field{display:grid;gap:6px;margin:12px 0}
+.field label{font-size:11px;font-weight:750;color:#806b72}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:white;color:var(--ink);outline:none;font-size:13px}
+.field input:focus,.field select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #fff0ed}
+.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{border:0;border-radius:10px;background:var(--pink);color:white;padding:11px 15px;font-size:12px;font-weight:750}
+.btn:hover{background:#a94f6b}
+.btn.secondary{background:#ffedf0;color:var(--pink)}
+.btn.ghost{background:#fff4f0;color:#896b74}
+.btn.danger{background:#fff0ef;color:var(--red)}
+.btn.small{padding:7px 10px;font-size:11px}
+.result{background:var(--light);border-radius:13px;padding:16px;margin-top:14px}
+.result strong{font-size:24px;color:var(--pink)}
+.result .winner{font-weight:750;color:var(--pink);font-size:12px;margin-top:5px}
+.compare-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.product-card{border:1px solid var(--line);border-radius:13px;padding:14px}
+.product-card.best{border-color:#e6a4ad;background:#fff8f6}
+.product-card h4{margin:0 0 8px;font-size:13px}
+.product-card .price{font-size:20px;font-weight:800}
+.product-card small{display:block;color:var(--muted);margin-top:3px}
+.product-card .unit{margin-top:10px;font-size:12px;color:var(--pink);font-weight:750}
+.progress{height:9px;background:#f5e7e8;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:var(--pink2);border-radius:20px;transition:width .2s}
+.budget-number{font-size:30px;font-weight:800}
+.budget-line{display:flex;justify-content:space-between;font-size:12px;margin-top:8px}
+.list{display:grid;gap:8px;margin-top:13px}
+.list-item{display:flex;align-items:center;gap:10px;padding:11px 12px;background:#fffaf8;border:1px solid var(--line);border-radius:11px}
+.list-item .item-text{flex:1;min-width:0}
+.list-item b{font-size:12px;display:block}
+.list-item small{font-size:10px;color:var(--muted)}
+.list-item .amount{font-weight:750;font-size:12px}
+.list-item.done .item-text b{text-decoration:line-through;color:#b8a9ad}
+.check{accent-color:var(--pink);width:16px;height:16px}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px;background:#fffaf8;border-radius:12px}
+.tip{padding:15px;border:1px solid var(--line);border-radius:13px;display:flex;gap:12px;background:white}
+.tip-icon{width:34px;height:34px;border-radius:10px;background:#fff0ed;display:grid;place-items:center;flex:none}
+.tip h3{font-size:13px;margin:0 0 5px}
+.tip p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product-info{display:grid;grid-template-columns:.8fr 1.2fr;gap:15px}
+.info-preview{background:linear-gradient(145deg,#fff0ed,#fff9f5);border-radius:15px;padding:22px;display:flex;flex-direction:column;justify-content:center;min-height:220px}
+.info-preview .bottle{font-size:58px}
+.info-preview h3{margin:8px 0 4px}
+.info-preview p{margin:0;color:var(--muted);font-size:12px}
+.info-points{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.info-point{background:#fff5f1;border-radius:10px;padding:12px}
+.info-point b{font-size:11px;display:block;margin-bottom:4px}
+.info-point span{font-size:11px;color:var(--muted)}
+.table-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.table-head h3{margin:0;font-size:15px}
+.footer{text-align:center;color:#b49ba2;font-size:10px;margin-top:25px}
+.catalog-card{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+.catalog-symbol{width:38px;height:38px;border-radius:11px;background:var(--light);display:grid;place-items:center;font-size:19px;flex:none}
+.catalog-detail{min-width:0;flex:1}
+.catalog-detail b{display:block;font-size:12px;overflow-wrap:anywhere}
+.catalog-detail small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.catalog-card .btn{white-space:nowrap}
+.toast{position:fixed;bottom:22px;right:22px;background:#754653;color:white;padding:12px 16px;border-radius:11px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:2000}
+.toast.show{opacity:1;transform:none}
+.bottom-nav{display:none}
+.intro-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 20% 20%,#ffe6e4 0,transparent 35%),radial-gradient(circle at 80% 75%,#f8c8b5 0,transparent 32%),linear-gradient(135deg,#fff7f1,#f9dfe1 52%,#f6c8b9);transition:opacity .7s ease,visibility .7s ease}
+.intro-screen.leaving{opacity:0;visibility:hidden;pointer-events:none}
+.intro-content{position:relative;z-index:2;text-align:center;width:min(88vw,430px);padding:35px 25px}
+.intro-logo{width:76px;height:76px;margin:0 auto 20px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#c66c86,#f0aa98);color:white;font-size:39px;font-weight:900;box-shadow:0 15px 35px #c66c8640;animation:logoFloat 2.8s ease-in-out infinite}
+.intro-kicker{font-size:10px;letter-spacing:3px;font-weight:800;color:#b65d78}
+.intro-content h1{font-size:clamp(48px,10vw,68px);letter-spacing:-3px;color:#754653;margin:9px 0 8px;font-weight:900}
+.intro-content h1 span{color:#d77f91}
+.intro-content p{font-size:15px;line-height:1.7;color:#906c76;margin-bottom:29px}
+.intro-loader{width:min(260px,80%);height:5px;border-radius:20px;background:#ffffffa8;margin:0 auto 12px;overflow:hidden}
+.intro-loader span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#c66c86,#f0aa98);animation:loadProgress 2.4s ease forwards}
+.intro-loading-text{font-size:9px;letter-spacing:2px;color:#a77781;font-weight:800;min-height:14px}
+.intro-enter{opacity:0;transform:translateY(8px);pointer-events:none;margin-top:24px;border:0;border-radius:30px;padding:13px 23px;background:linear-gradient(100deg,#bd617b,#e89a91);color:white;font-size:13px;font-weight:800;box-shadow:0 10px 24px #bd617b35;transition:.3s}
+.intro-enter.ready{opacity:1;transform:none;pointer-events:auto}
+.intro-orbit{position:absolute;border:1px solid #d98c9b55;border-radius:50%;width:360px;height:360px;animation:orbit 16s linear infinite}
+.orbit-two{width:540px;height:540px;border-color:#e8a78d44;animation-direction:reverse;animation-duration:23s}
+.intro-footer{position:absolute;bottom:25px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:3px;color:#b17b83;font-weight:800}
+@keyframes loadProgress{to{width:100%}}
+@keyframes logoFloat{50%{transform:translateY(-7px)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:900px){
+.sidebar{width:210px}
+.main{margin-left:210px;padding:22px}
+.stat{grid-column:span 6}
+.feature{grid-column:span 6}
+.content-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+.sidebar{display:none}
+.main{margin:0;height:calc(100dvh - 64px);max-height:calc(100dvh - 64px);padding:15px 15px 10px}
+.mobile-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;flex:none}
+.mobile-brand{display:flex;align-items:center;gap:9px;font-weight:800}
+.mobile-brand .brand-mark{width:34px;height:34px;border-radius:11px;font-size:18px}
+.mobile-head small{color:var(--muted);font-size:10px}
+.topbar{margin-bottom:14px}
+.topbar h1{font-size:21px}
+.date-pill{display:none}
+.hero{padding:23px 20px;border-radius:17px;display:block}
+.hero h2{font-size:25px}
+.hero-cta{margin-top:18px}
+.stat{grid-column:span 6;padding:13px}
+.stat strong{font-size:20px}
+.feature{grid-column:span 6;padding:14px}
+.feature p{font-size:11px}
+.section-head{margin-top:20px}
+.grid{gap:9px}
+.card{padding:15px}
+.row-fields,.compare-cards,.tips-grid,.product-info{grid-template-columns:1fr}
+.info-preview{min-height:150px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf8;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.bottom-nav button{border:0;background:transparent;color:#927d82;font-size:9px;display:grid;justify-items:center;gap:3px;padding:4px 5px}
+.bottom-nav button span{font-size:18px}
+.bottom-nav button.active{color:var(--pink);font-weight:800}
+.list-item{padding:10px}
+.footer{margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="intro-screen" id="introScreen">
+  <div class="intro-orbit"></div>
+  <div class="intro-orbit orbit-two"></div>
+  <div class="intro-content">
+    <div class="intro-logo">S</div>
+    <div class="intro-kicker">A SMARTER WAY TO SHOP</div>
+    <h1>Smart<span>Buy</span></h1>
+    <p>Make thoughtful choices.<br>Shop with confidence.</p>
+    <div class="intro-loader"><span></span></div>
+    <div class="intro-loading-text" id="introLoadingText">PREPARING YOUR SHOPPING SPACE</div>
+    <button class="intro-enter" id="introEnter" onclick="enterApp()">Enter SmartBuy <span>→</span></button>
+  </div>
+  <div class="intro-footer">COMPARE · PLAN · SAVE</div>
+</div>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">S</div>
+    <div><strong>SmartBuy</strong><small>SHOP SMARTER. CHOOSE BETTER.</small></div>
+  </div>
+  <div class="nav-label">MENU</div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
+    <button data-page="catalog"><span class="ico">⌕</span>Product catalog</button>
+    <button data-page="compare"><span class="ico">⇄</span>Compare products</button>
+    <button data-page="info"><span class="ico">ⓘ</span>Product information</button>
+    <button data-page="budget"><span class="ico">₱</span>Budget tracker</button>
+    <button data-page="list"><span class="ico">☷</span>Shopping list</button>
+    <button data-page="tips"><span class="ico">♡</span>Consumer tips</button>
+  </nav>
+  <div class="sidebar-note"><b>A smarter way to shop</b>SmartBuy helps you compare, plan, and keep track of everyday purchases. You make the final choice.</div>
+</aside>
+
+<main class="main">
+  <div class="mobile-head">
+    <div class="mobile-brand"><div class="brand-mark">S</div>SmartBuy</div>
+    <small>SHOP SMARTER</small>
+  </div>
+
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">CONSUMER EDUCATION APPLICATION</div>
+      <h1 id="pageTitle">Welcome to SmartBuy</h1>
+    </div>
+    <div class="date-pill" id="today"></div>
+  </header>
+
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div>
+        <div class="tag">YOUR EVERYDAY SHOPPING HELPER</div>
+        <h2>Make smarter choices with every purchase.</h2>
+        <p>Compare everyday products, understand product labels, prepare your shopping list, and keep your spending on track.</p>
+      </div>
+      <button class="hero-cta" onclick="showPage('compare')">Compare products →</button>
+    </div>
+
+    <div class="section-head">
+      <div><h2>Your shopping overview</h2><p>A quick look at your budget and list.</p></div>
+    </div>
+
+    <div class="grid">
+      <div class="card stat">
+        <div class="stat-top"><small>Shopping budget</small><div class="stat-icon">₱</div></div>
+        <strong id="homeBudget">₱1,000</strong>
+        <div class="sub">Your spending limit</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-top"><small>Total spent</small><div class="stat-icon">↗</div></div>
+        <strong id="homeSpent">₱650</strong>
+        <div class="sub">Recorded expenses</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-top"><small>Money left</small><div class="stat-icon">◷</div></div>
+        <strong id="homeLeft">₱350</strong>
+        <div class="sub">Available balance</div>
+      </div>
+      <div class="card stat">
+        <div class="stat-top"><small>List items</small><div class="stat-icon">☷</div></div>
+        <strong id="homeItems">4</strong>
+        <div class="sub">Items to remember</div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div><h2>What would you like to do?</h2><p>Choose a tool to get started.</p></div>
+    </div>
+
+    <div class="grid">
+      <div class="card feature" onclick="showPage('catalog')"><div class="feature-icon">⌕</div><span class="arrow">↗</span><h3>Browse products</h3><p>Search the catalog and find everyday items.</p></div>
+      <div class="card feature" onclick="showPage('compare')"><div class="feature-icon">⇄</div><span class="arrow">↗</span><h3>Compare products</h3><p>Check which product gives better value for its price.</p></div>
+      <div class="card feature" onclick="showPage('info')"><div class="feature-icon">ⓘ</div><span class="arrow">↗</span><h3>Product information</h3><p>Review ingredients, directions, warnings, and expiry dates.</p></div>
+      <div class="card feature" onclick="showPage('budget')"><div class="feature-icon">₱</div><span class="arrow">↗</span><h3>My budget</h3><p>Record purchases and see how much money remains.</p></div>
+      <div class="card feature" onclick="showPage('list')"><div class="feature-icon">☷</div><span class="arrow">↗</span><h3>Shopping list</h3><p>Prepare what you need before going to the store.</p></div>
+      <div class="card feature" onclick="showPage('tips')"><div class="feature-icon">♡</div><span class="arrow">↗</span><h3>Learn and stay safe</h3><p>Read simple reminders for smarter shopping.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-catalog">
+    <div class="section-head">
+      <div><h2>Product catalog</h2><p>Search everyday products and browse categories.</p></div>
+    </div>
+    <div class="card">
+      <div class="field" style="margin-top:0">
+        <label for="catalogSearch">Search by product, brand, or keyword</label>
+        <input id="catalogSearch" type="search" placeholder="Try: shampoo, soap, detergent, toothpaste...">
+      </div>
+      <div class="row-fields">
+        <div class="field">
+          <label for="catalogCategory">Category</label>
+          <select id="catalogCategory">
+            <option value="all">All categories</option>
+            <option>Personal care</option>
+            <option>Cleaning supplies</option>
+            <option>Food & pantry</option>
+            <option>Household essentials</option>
+            <option>Baby care</option>
+            <option>School & office</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="catalogSort">Sort products</label>
+          <select id="catalogSort">
+            <option value="az">Name: A to Z</option>
+            <option value="za">Name: Z to A</option>
+            <option value="category">Category</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-head">
+        <div><h3 id="catalogCount">Products</h3><p class="muted">Sample catalog. Store availability and prices should be checked.</p></div>
+        <button class="btn secondary small" onclick="openAddCatalogProduct()">+ Add product</button>
+      </div>
+      <div class="list" id="catalogResults" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+      <p class="muted" style="line-height:1.6;margin-top:13px">SmartBuy does not automatically know every store's live stock. You can add products that are not yet listed.</p>
+    </div>
+
+    <div class="card" id="addCatalogPanel" style="display:none;margin-top:15px">
+      <div class="table-head">
+        <div><h3>Add a product</h3><p class="muted">Add a product you cannot find in the list.</p></div>
+        <button class="btn ghost small" onclick="closeAddCatalogProduct()">Close</button>
+      </div>
+      <div class="row-fields">
+        <div class="field"><label for="newProductName">Product name</label><input id="newProductName" placeholder="e.g. Dishwashing liquid"></div>
+        <div class="field"><label for="newProductBrand">Brand (optional)</label><input id="newProductBrand" placeholder="Brand name"></div>
+      </div>
+      <div class="row-fields">
+        <div class="field">
+          <label for="newProductCategory">Category</label>
+          <select id="newProductCategory">
+            <option>Personal care</option>
+            <option>Cleaning supplies</option>
+            <option>Food & pantry</option>
+            <option>Household essentials</option>
+            <option>Baby care</option>
+            <option>School & office</option>
+          </select>
+        </div>
+        <div class="field"><label for="newProductSize">Size / quantity</label><input id="newProductSize" placeholder="e.g. 350 mL"></div>
+      </div>
+      <button class="btn" onclick="saveCatalogProduct()">Save product</button>
+    </div>
+  </section>
+
+  <section class="page" id="page-compare">
+    <div class="section-head"><div><h2>Compare products</h2><p>Compare the price per amount, not just the shelf price.</p></div></div>
+    <div class="content-grid">
+      <div class="card">
+        <h3 class="panel-title">Product comparison</h3>
+        <p class="muted">Enter two products to see which offers better value.</p>
+        <div class="row-fields">
+          <div>
+            <div class="eyebrow" style="margin:14px 0 8px">PRODUCT A</div>
+            <div class="field"><label for="aName">Product name</label><input id="aName" value="FreshCare Shampoo"></div>
+            <div class="field"><label for="aPrice">Price (₱)</label><input id="aPrice" type="number" min="0" step=".01" value="120"></div>
+            <div class="field"><label for="aQty">Amount</label><input id="aQty" type="number" min=".01" step=".01" value="350"></div>
+          </div>
+          <div>
+            <div class="eyebrow" style="margin:14px 0 8px">PRODUCT B</div>
+            <div class="field"><label for="bName">Product name</label><input id="bName" value="DailyGlow Shampoo"></div>
+            <div class="field"><label for="bPrice">Price (₱)</label><input id="bPrice" type="number" min="0" step=".01" value="95"></div>
+            <div class="field"><label for="bQty">Amount</label><input id="bQty" type="number" min=".01" step=".01" value="250"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="unit">Measurement unit</label>
+          <select id="unit"><option>mL</option><option>g</option><option>pieces</option><option>kg</option><option>L</option></select>
+        </div>
+        <button class="btn" onclick="compareProducts()">Compare value</button>
+        <div id="compareResult" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h3 class="panel-title">Why compare unit prices?</h3>
+        <p class="muted">A product with a lower shelf price is not always the better value. Check how much you pay for each mL, gram, or piece.</p>
+        <div class="result">
+          <div class="muted">Example</div>
+          <div style="margin-top:8px">₱120 ÷ 350 mL</div>
+          <strong>₱0.34/mL</strong>
+          <div class="muted" style="margin:8px 0">FreshCare Shampoo</div>
+          <div style="margin-top:12px">₱95 ÷ 250 mL</div>
+          <strong>₱0.38/mL</strong>
+          <div class="muted" style="margin:8px 0">DailyGlow Shampoo</div>
+        </div>
+        <p class="muted" style="line-height:1.6">In this sample, FreshCare gives more shampoo for each peso. You can still choose based on your needs and preferences.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-info">
+    <div class="section-head"><div><h2>Product information</h2><p>Know what is on the label before buying or using a product.</p></div></div>
+    <div class="product-info">
+      <div class="info-preview">
+        <div class="bottle">🧴</div>
+        <h3 id="previewName">Product label checklist</h3>
+        <p>Use the real package label as your guide.</p>
+      </div>
+      <div class="card">
+        <h3 class="panel-title">Check the product label</h3>
+        <p class="muted">Enter a product name to personalize the checklist.</p>
+        <div class="field"><label for="infoProduct">Product name</label><input id="infoProduct" placeholder="e.g. Shampoo"></div>
+        <div class="info-points">
+          <div class="info-point"><b>Ingredients</b><span>Check what the product contains.</span></div>
+          <div class="info-point"><b>How to use</b><span>Read the directions and use it correctly.</span></div>
+          <div class="info-point"><b>Warnings</b><span>Notice safety instructions and precautions.</span></div>
+          <div class="info-point"><b>Expiry date</b><span>Check whether the product is still within date.</span></div>
+        </div>
+        <div class="result" style="margin-top:15px">
+          <b style="color:var(--pink);font-size:12px">Remember</b>
+          <p class="muted" style="line-height:1.6;margin:6px 0 0">Always follow the information and safety directions printed on the actual product package.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-budget">
+    <div class="section-head"><div><h2>Budget tracker</h2><p>Set a shopping limit and record each purchase.</p></div></div>
+    <div class="content-grid">
+      <div class="card">
+        <div class="table-head"><div><h3>My shopping budget</h3><p class="muted">Your budget updates as you add expenses.</p></div><div class="stat-icon">₱</div></div>
+        <div class="field">
+          <label for="budgetInput">Set total budget (₱)</label>
+          <div style="display:flex;gap:8px"><input id="budgetInput" type="number" min="0" step=".01" value="1000"><button class="btn" onclick="setBudget()">Save</button></div>
+        </div>
+        <div class="budget-number" id="budgetRemaining">₱350.00</div>
+        <div class="muted">remaining from your budget</div>
+        <div class="progress"><span id="budgetProgress" style="width:65%"></span></div>
+        <div class="budget-line"><span id="spentLabel">Spent: ₱650.00</span><b id="budgetPercent">65% used</b></div>
+        <div class="result" id="budgetStatus"></div>
+      </div>
+      <div class="card">
+        <h3 class="panel-title">Add an expense</h3>
+        <p class="muted">Record an item after buying it.</p>
+        <div class="field"><label for="expenseName">Item name</label><input id="expenseName" placeholder="e.g. Bath soap"></div>
+        <div class="field"><label for="expenseAmount">Amount (₱)</label><input id="expenseAmount" type="number" min=".01" step=".01" placeholder="0.00"></div>
+        <button class="btn" onclick="addExpense()">Add expense</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="table-head"><div><h3>Recorded expenses</h3><p class="muted">Your shopping purchases.</p></div><button class="btn ghost small" onclick="resetExpenses()">Reset sample expenses</button></div>
+      <div class="list" id="expenseList"></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-list">
+    <div class="section-head"><div><h2>My shopping list</h2><p>Prepare your list at home and remember what to buy.</p></div></div>
+    <div class="content-grid">
+      <div class="card">
+        <h3 class="panel-title">Add an item</h3>
+        <p class="muted">Write the item and its estimated price.</p>
+        <div class="field"><label for="listName">Item name</label><input id="listName" placeholder="e.g. Dishwashing liquid"></div>
+        <div class="field"><label for="listPrice">Estimated price (₱)</label><input id="listPrice" type="number" min="0" step=".01" placeholder="0.00"></div>
+        <button class="btn" onclick="addListItem()">Add to shopping list</button>
+      </div>
+      <div class="card">
+        <h3 class="panel-title">List overview</h3>
+        <div class="budget-number" id="listTotal">₱400.00</div>
+        <div class="muted">estimated total for all items</div>
+        <div class="budget-line" style="margin-top:16px"><span id="listCount">4 items</span><b id="listDone">0 purchased</b></div>
+        <div class="progress"><span id="listProgress" style="width:0%"></span></div>
+        <p class="muted" style="line-height:1.5">Tick each item after buying it.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="table-head"><div><h3>Items to remember</h3><p class="muted">Check off items as you shop.</p></div><button class="btn ghost small" onclick="clearBought()">Clear purchased</button></div>
+      <div class="list" id="shoppingList"></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-tips">
+    <div class="section-head"><div><h2>Consumer tips</h2><p>Short reminders you can apply in real life.</p></div></div>
+    <div class="tips-grid">
+      <div class="tip"><div class="tip-icon">⚖️</div><div><h3>Compare the amount inside each package</h3><p>Check the quantity and unit price so you can understand which product gives better value.</p></div></div>
+      <div class="tip"><div class="tip-icon">🧾</div><div><h3>Read the label</h3><p>Check ingredients, directions, warnings, and expiry dates. Follow the product's safety instructions.</p></div></div>
+      <div class="tip"><div class="tip-icon">☷</div><div><h3>Make a shopping list</h3><p>Prepare a list before leaving home to help you focus on the things you need.</p></div></div>
+      <div class="tip"><div class="tip-icon">₱</div><div><h3>Set a budget</h3><p>Decide how much you can spend and check your recorded expenses while shopping.</p></div></div>
+      <div class="tip"><div class="tip-icon">✓</div><div><h3>Buy what you need</h3><p>Think about whether an item is necessary instead of buying it only because it is on sale.</p></div></div>
+      <div class="tip"><div class="tip-icon">💡</div><div><h3>Make your own decision</h3><p>Use product information as a guide. Choose based on your needs, preferences, and available money.</p></div></div>
+    </div>
+    <div class="result" style="margin-top:16px">
+      <b style="color:var(--pink);font-size:13px">SmartBuy reminder</b>
+      <p class="muted" style="line-height:1.6;margin-bottom:0">SmartBuy helps you make informed shopping decisions. It is not an online store and does not sell products.</p>
+    </div>
+  </section>
+
+  <div class="footer">SMARTBUY · SHOP SMARTER. CHOOSE BETTER.</div>
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" data-page="home"><span>⌂</span>Home</button>
+  <button data-page="catalog"><span>⌕</span>Catalog</button>
+  <button data-page="compare"><span>⇄</span>Compare</button>
+  <button data-page="budget"><span>₱</span>Budget</button>
+  <button data-page="list"><span>☷</span>List</button>
+  <button data-page="tips"><span>♡</span>Tips</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+const initialExpenses=[
+  {name:'Soap',amount:80},
+  {name:'Shampoo',amount:120},
+  {name:'Cleaner',amount:150},
+  {name:'Other household items',amount:300}
+];
+
+const initialItems=[
+  {name:'Dishwashing liquid',price:75,done:false},
+  {name:'Bath soap',price:45,done:false},
+  {name:'Shampoo',price:120,done:false},
+  {name:'Laundry detergent',price:160,done:false}
+];
+
+let state={
+  budget:1000,
+  expenses:initialExpenses.map(x=>({...x})),
+  items:initialItems.map(x=>({...x}))
+};
+
+try{
+  const saved=localStorage.getItem('smartbuy-data');
+  if(saved){
+    const parsed=JSON.parse(saved);
+    if(typeof parsed.budget==='number'&&Array.isArray(parsed.expenses)&&Array.isArray(parsed.items))state=parsed;
+  }
+}catch(e){}
+
+function save(){
+  try{localStorage.setItem('smartbuy-data',JSON.stringify(state))}catch(e){}
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+const titles={
+  home:'Welcome to SmartBuy',
+  catalog:'Product catalog',
+  compare:'Compare products',
+  info:'Product information',
+  budget:'My budget',
+  list:'Shopping list',
+  tips:'Learn and stay safe'
+};
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.toggle('active',p.id==='page-'+name);
+  });
+
+  document.querySelectorAll('[data-page]').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===name);
+  });
+
+  document.getElementById('pageTitle').textContent=titles[name];
+
+  const active=document.getElementById('page-'+name);
+  if(active)active.scrollTop=0;
+
+  if(name==='budget')renderExpenses();
+  if(name==='list')renderItems();
+}
+
+document.querySelectorAll('[data-page]').forEach(b=>{
+  b.addEventListener('click',()=>showPage(b.dataset.page));
+});
+
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-PH',{
+  month:'short',
+  day:'numeric',
+  year:'numeric'
+});
+
+function totalSpent(){
+  return state.expenses.reduce((s,x)=>s+Number(x.amount),0);
+}
+
+function renderOverview(){
+  const spent=totalSpent();
+  const left=state.budget-spent;
+
+  document.getElementById('homeBudget').textContent=money(state.budget);
+  document.getElementById('homeSpent').textContent=money(spent);
+  document.getElementById('homeLeft').textContent=money(left);
+  document.getElementById('homeItems').textContent=state.items.filter(x=>!x.done).length;
+
+  document.getElementById('budgetInput').value=state.budget;
+  document.getElementById('budgetRemaining').textContent=money(left);
+  document.getElementById('spentLabel').textContent='Spent: '+money(spent);
+
+  const pct=state.budget>0?Math.min(100,spent/state.budget*100):0;
+
+  document.getElementById('budgetProgress').style.width=pct+'%';
+  document.getElementById('budgetPercent').textContent=Math.round(pct)+'% used';
+
+  const status=document.getElementById('budgetStatus');
+
+  status.innerHTML=left<0
+    ?'<b style="color:var(--red);font-size:12px">You are over your budget.</b><p class="muted" style="margin:5px 0 0">Review your expenses and adjust your shopping plan.</p>'
+    :'<b style="color:var(--pink);font-size:12px">You are within your budget.</b><p class="muted" style="margin:5px 0 0">Keep checking your expenses as you shop.</p>';
+
+  renderItemsSummary();
+}
+
+function compareProducts(){
+  const a={
+    name:document.getElementById('aName').value.trim()||'Product A',
+    price:Number(document.getElementById('aPrice').value),
+    qty:Number(document.getElementById('aQty').value)
+  };
+
+  const b={
+    name:document.getElementById('bName').value.trim()||'Product B',
+    price:Number(document.getElementById('bPrice').value),
+    qty:Number(document.getElementById('bQty').value)
+  };
+
+  const unit=document.getElementById('unit').value;
+  const out=document.getElementById('compareResult');
+
+  if(a.price<0||b.price<0||a.qty<=0||b.qty<=0||!Number.isFinite(a.price)||!Number.isFinite(b.price)){
+    out.innerHTML='<div class="result" style="background:#fff0ef;color:#a9433c">Please enter valid prices and amounts greater than zero.</div>';
+    return;
+  }
+
+  const av=a.price/a.qty;
+  const bv=b.price/b.qty;
+
+  const winner=Math.abs(av-bv)<.000001
+    ?'Both products have the same unit price.'
+    :(av<bv?a.name:b.name)+' gives more product for each peso.';
+
+  out.innerHTML=`
+    <div class="compare-cards">
+      <div class="product-card ${av<=bv?'best':''}">
+        <h4>${escapeHTML(a.name)}</h4>
+        <div class="price">${money(a.price)}</div>
+        <small>${a.qty} ${unit}</small>
+        <div class="unit">${money(av)} / ${unit}</div>
+      </div>
+      <div class="product-card ${bv<=av?'best':''}">
+        <h4>${escapeHTML(b.name)}</h4>
+        <div class="price">${money(b.price)}</div>
+        <small>${b.qty} ${unit}</small>
+        <div class="unit">${money(bv)} / ${unit}</div>
+      </div>
+    </div>
+    <div class="result">
+      <div class="winner">${escapeHTML(winner)}</div>
+      <p class="muted" style="margin:6px 0 0">Compare the result with your needs, preferences, and available money. These calculations use the values you entered.</p>
+    </div>
+  `;
+}
+
+function setBudget(){
+  const n=Number(document.getElementById('budgetInput').value);
+
+  if(!Number.isFinite(n)||n<0){
+    showToast('Enter a valid budget amount.');
+    return;
+  }
+
+  state.budget=n;
+  save();
+  renderOverview();
+  showToast('Budget updated.');
+}
+
+function addExpense(){
+  const name=document.getElementById('expenseName').value.trim();
+  const amount=Number(document.getElementById('expenseAmount').value);
+
+  if(!name||!Number.isFinite(amount)||amount<=0){
+    showToast('Enter an item and a valid amount.');
+    return;
+  }
+
+  state.expenses.push({name,amount});
+
+  document.getElementById('expenseName').value='';
+  document.getElementById('expenseAmount').value='';
+
+  save();
+  renderExpenses();
+  renderOverview();
+  showToast('Expense added.');
+}
+
+function removeExpense(i){
+  state.expenses.splice(i,1);
+  save();
+  renderExpenses();
+  renderOverview();
+  showToast('Expense removed.');
+}
+
+function resetExpenses(){
+  if(!confirm('Restore the sample expenses?'))return;
+
+  state.expenses=initialExpenses.map(x=>({...x}));
+  save();
+  renderExpenses();
+  renderOverview();
+  showToast('Sample expenses restored.');
+}
+
+function renderExpenses(){
+  const el=document.getElementById('expenseList');
+
+  el.innerHTML=state.expenses.length
+    ?state.expenses.map((x,i)=>`
+      <div class="list-item">
+        <div class="stat-icon">₱</div>
+        <div class="item-text">
+          <b>${escapeHTML(x.name)}</b>
+          <small>Recorded purchase</small>
+        </div>
+        <span class="amount">${money(x.amount)}</span>
+        <button class="btn danger small" onclick="removeExpense(${i})">Remove</button>
+      </div>
+    `).join('')
+    :'<div class="empty">No expenses recorded yet. Add a purchase above.</div>';
+}
+
+function addListItem(){
+  const name=document.getElementById('listName').value.trim();
+  const price=Number(document.getElementById('listPrice').value);
+
+  if(!name||!Number.isFinite(price)||price<0){
+    showToast('Enter an item and a valid estimated price.');
+    return;
+  }
+
+  state.items.push({name,price,done:false});
+
+  document.getElementById('listName').value='';
+  document.getElementById('listPrice').value='';
+
+  save();
+  renderItems();
+  renderOverview();
+  showToast('Added to your shopping list.');
+}
+
+function toggleItem(i,checked){
+  state.items[i].done=checked;
+  save();
+  renderItems();
+  renderOverview();
+}
+
+function removeItem(i){
+  state.items.splice(i,1);
+  save();
+  renderItems();
+  renderOverview();
+  showToast('Item removed.');
+}
+
+function clearBought(){
+  state.items=state.items.filter(x=>!x.done);
+  save();
+  renderItems();
+  renderOverview();
+  showToast('Purchased items cleared.');
+}
+
+function renderItems(){
+  const el=document.getElementById('shoppingList');
+
+  el.innerHTML=state.items.length
+    ?state.items.map((x,i)=>`
+      <div class="list-item ${x.done?'done':''}">
+        <input class="check" type="checkbox" ${x.done?'checked':''} onchange="toggleItem(${i},this.checked)">
+        <div class="item-text">
+          <b>${escapeHTML(x.name)}</b>
+          <small>${x.done?'Purchased':'To buy'}</small>
+        </div>
+        <span class="amount">${money(x.price)}</span>
+        <button class="btn danger small" onclick="removeItem(${i})">Remove</button>
+      </div>
+    `).join('')
+    :'<div class="empty">Your shopping list is empty. Add the things you need.</div>';
+
+  renderItemsSummary();
+}
+
+function renderItemsSummary(){
+  const total=state.items.reduce((s,x)=>s+Number(x.price||0),0);
+  const done=state.items.filter(x=>x.done).length;
+
+  document.getElementById('listTotal').textContent=money(total);
+  document.getElementById('listCount').textContent=state.items.length+' item'+(state.items.length===1?'':'s');
+  document.getElementById('listDone').textContent=done+' purchased';
+  document.getElementById('listProgress').style.width=(state.items.length?done/state.items.length*100:0)+'%';
+}
+
+const starterCatalog=[
+['Bath soap','Personal care','🧼'],
+['Body wash','Personal care','🧴'],
+['Shampoo','Personal care','🧴'],
+['Conditioner','Personal care','🧴'],
+['Toothpaste','Personal care','🪥'],
+['Toothbrush','Personal care','🪥'],
+['Dental floss','Personal care',''],
+['Mouthwash','Personal care',''],
+['Deodorant','Personal care',''],
+['Facial cleanser','Personal care',''],
+['Lotion','Personal care',''],
+['Sunscreen','Personal care',''],
+['Tissue','Personal care',''],
+['Sanitary pads','Personal care',''],
+['Hand soap','Personal care',''],
+['Laundry detergent','Cleaning supplies','🫧'],
+['Fabric conditioner','Cleaning supplies',''],
+['Dishwashing liquid','Cleaning supplies',''],
+['Dishwashing bar','Cleaning supplies',''],
+['All-purpose cleaner','Cleaning supplies',''],
+['Floor cleaner','Cleaning supplies',''],
+['Bleach','Cleaning supplies',''],
+['Disinfectant','Cleaning supplies',''],
+['Toilet cleaner','Cleaning supplies',''],
+['Glass cleaner','Cleaning supplies',''],
+['Trash bags','Cleaning supplies',''],
+['Sponge','Cleaning supplies',''],
+['Scrub brush','Cleaning supplies',''],
+['Rice','Food & pantry','🍚'],
+['Cooking oil','Food & pantry',''],
+['Sugar','Food & pantry',''],
+['Salt','Food & pantry',''],
+['Flour','Food & pantry',''],
+['Pasta','Food & pantry',''],
+['Instant noodles','Food & pantry',''],
+['Canned sardines','Food & pantry',''],
+['Canned tuna','Food & pantry',''],
+['Coffee','Food & pantry','☕'],
+['Milk','Food & pantry','🥛'],
+['Biscuits','Food & pantry',''],
+['Bottled water','Food & pantry','💧'],
+['Cereal','Food & pantry',''],
+['Paper towels','Household essentials',''],
+['Aluminum foil','Household essentials',''],
+['Food storage containers','Household essentials',''],
+['Light bulb','Household essentials','💡'],
+['Batteries','Household essentials',''],
+['Extension cord','Household essentials',''],
+['Water container','Household essentials',''],
+['Baby wipes','Baby care',''],
+['Baby soap','Baby care',''],
+['Baby shampoo','Baby care',''],
+['Baby diapers','Baby care',''],
+['Baby lotion','Baby care',''],
+['Notebook','School & office','📓'],
+['Ballpen','School & office','🖊️'],
+['Pencil','School & office','✏️'],
+['Eraser','School & office',''],
+['Bond paper','School & office',''],
+['Glue','School & office',''],
+['Correction tape','School & office','']
+].map((x,i)=>({
+  id:'base-'+i,
+  name:x[0],
+  category:x[1],
+  brand:'',
+  icon:x[2]||'📦',
+  size:'',
+  custom:false
+}));
+
+let catalog=[...starterCatalog];
+
+try{
+  const savedCatalog=localStorage.getItem('smartbuy-catalog');
+  if(savedCatalog){
+    const extra=JSON.parse(savedCatalog);
+    if(Array.isArray(extra))catalog.push(...extra.filter(p=>p&&p.custom&&p.name));
+  }
+}catch(e){}
+
+function renderCatalog(){
+  const q=(document.getElementById('catalogSearch').value||'').trim().toLowerCase();
+  const cat=document.getElementById('catalogCategory').value;
+  const sort=document.getElementById('catalogSort').value;
+
+  let matches=catalog.filter(p=>
+    (cat==='all'||p.category===cat)&&
+    [p.name,p.brand,p.category,p.size].join(' ').toLowerCase().includes(q)
+  );
+
+  matches.sort((a,b)=>
+    sort==='za'
+      ?b.name.localeCompare(a.name)
+      :sort==='category'
+        ?a.category.localeCompare(b.category)||a.name.localeCompare(b.name)
+        :a.name.localeCompare(b.name)
+  );
+
+  document.getElementById('catalogCount').textContent=matches.length+' product'+(matches.length===1?'':'s')+' found';
+
+  const el=document.getElementById('catalogResults');
+
+  el.innerHTML=matches.length
+    ?matches.map(p=>`
+      <div class="catalog-card">
+        <div class="catalog-symbol">${escapeHTML(p.icon||'📦')}</div>
+        <div class="catalog-detail">
+          <b>${escapeHTML(p.name)}</b>
+          <small>${escapeHTML(p.category)}${p.brand?' · '+escapeHTML(p.brand):''}${p.size?' · '+escapeHTML(p.size):''}</small>
+        </div>
+        <button class="btn secondary small" onclick="useCatalogProduct('${String(p.id).replace(/'/g,'')}')">Compare</button>
+      </div>
+    `).join('')
+    :'<div class="empty" style="grid-column:1/-1">No matching products. Try another keyword or add this product to the catalog.</div>';
+}
+
+function useCatalogProduct(id){
+  const p=catalog.find(x=>x.id===id);
+  if(!p)return;
+
+  document.getElementById('aName').value=p.name+(p.brand?' · '+p.brand:'');
+  showPage('compare');
+  showToast('Product added to Product A. Enter its price and amount.');
+}
+
+function openAddCatalogProduct(){
+  document.getElementById('addCatalogPanel').style.display='block';
+  document.getElementById('newProductName').focus();
+}
+
+function closeAddCatalogProduct(){
+  document.getElementById('addCatalogPanel').style.display='none';
+}
+
+function saveCatalogProduct(){
+  const name=document.getElementById('newProductName').value.trim();
+  const brand=document.getElementById('newProductBrand').value.trim();
+  const category=document.getElementById('newProductCategory').value;
+  const size=document.getElementById('newProductSize').value.trim();
+
+  if(!name){
+    showToast('Enter a product name first.');
+    return;
+  }
+
+  if(catalog.some(p=>p.name.toLowerCase()===name.toLowerCase()&&p.brand.toLowerCase()===brand.toLowerCase())){
+    showToast('That product is already in the catalog.');
+    return;
+  }
+
+  catalog.push({
+    id:'custom-'+Date.now(),
+    name,
+    brand,
+    category,
+    size,
+    icon:'📦',
+    custom:true
+  });
+
+  try{
+    localStorage.setItem('smartbuy-catalog',JSON.stringify(catalog.filter(p=>p.custom)));
+  }catch(e){}
+
+  document.getElementById('newProductName').value='';
+  document.getElementById('newProductBrand').value='';
+  document.getElementById('newProductSize').value='';
+
+  closeAddCatalogProduct();
+  renderCatalog();
+  showToast('Product added to this catalog.');
+}
+
+['catalogSearch','catalogCategory','catalogSort'].forEach(id=>{
+  document.getElementById(id).addEventListener(
+    id==='catalogSearch'?'input':'change',
+    renderCatalog
+  );
+});
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+document.getElementById('infoProduct').addEventListener('input',e=>{
+  document.getElementById('previewName').textContent=e.target.value.trim()||'Product label checklist';
+});
+
+function enterApp(){
+  const intro=document.getElementById('introScreen');
+  intro.classList.add('leaving');
+  document.body.style.overflow='';
+  setTimeout(()=>intro.remove(),750);
+}
+
+document.body.style.overflow='hidden';
+
+setTimeout(()=>{
+  document.getElementById('introLoadingText').textContent='YOUR SMARTER SHOPPING SPACE IS READY';
+  document.getElementById('introEnter').classList.add('ready');
+},2450);
+
+setTimeout(()=>{
+  if(document.getElementById('introScreen'))enterApp();
+},6200);
+
+renderOverview();
+renderExpenses();
+renderItems();
+renderCatalog();
+compareProducts();
+</script>
+</body>
+</html>
