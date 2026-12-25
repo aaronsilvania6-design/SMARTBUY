@@ -289,6 +289,42 @@ td strong{font-size:11px}
 #loadingScreen.hide{opacity:0;visibility:hidden;pointer-events:none}.load-mark{width:76px;height:76px;border-radius:25px;background:linear-gradient(135deg,var(--pink),var(--peach));display:grid;place-items:center;color:white;font:800 34px Manrope;box-shadow:0 12px 30px #d96e9133}.load-name{font:800 27px Manrope;margin-top:15px}.load-name span{color:var(--pink-dark)}.load-track{width:150px;height:5px;border-radius:10px;background:#ffffffa8;margin-top:20px;overflow:hidden}.load-track i{display:block;width:45%;height:100%;background:var(--pink-dark);border-radius:10px;animation:loading 1s ease-in-out infinite alternate}@keyframes loading{to{transform:translateX(120%)}}
 .report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.report-stat{background:#fff7f6;border:1px solid var(--line);border-radius:14px;padding:15px}.report-stat small{display:block;color:var(--muted);font-size:11px}.report-stat strong{display:block;font:800 20px Manrope;margin-top:7px}.bar-row{display:grid;grid-template-columns:120px 1fr 85px;gap:10px;align-items:center;margin:12px 0;font-size:12px}.bar-track{height:12px;background:#f8e9ec;border-radius:20px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--peach));border-radius:20px}.quiz-option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 15px;margin:9px 0;color:var(--ink)}.quiz-option:hover{border-color:var(--pink)}.quiz-option.correct{background:#eaf7ef;border-color:#7eb68f}.quiz-option.wrong{background:#fff0ef;border-color:#e89a9a}.info-block{padding:14px;border-radius:13px;background:#fff8f5;margin:10px 0}.info-block h3{margin-bottom:6px}.info-block p{font-size:13px;line-height:1.6;color:#6f6269}.loading-screen-note{font-size:12px;color:#8d7e85;margin-top:8px}
 @media(max-width:650px){.report-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar-row{grid-template-columns:90px 1fr 70px;font-size:10px}}
+
+/* SmartBuy visual refresh */
+:root{--pink:#e987a5;--pink-dark:#cf6487;--peach:#ffc6a8;--cream:#fff8f4;--ink:#352b32;--muted:#887b82;--line:#f0e2e6;--shadow:0 12px 32px rgba(117,73,89,.075)}
+body{background:radial-gradient(circle at 85% 4%,#fff0e8 0,transparent 25%),#fffaf8;color:var(--ink)}
+.sidebar{background:rgba(255,255,255,.94);box-shadow:8px 0 30px rgba(117,73,89,.035);border-right-color:#f3e6e9}
+.logo{padding-bottom:28px}.logo-mark{box-shadow:0 8px 18px rgba(217,110,145,.2);border-radius:15px}
+.nav-btn{border-radius:13px;padding:12px 14px;transition:background .18s,color .18s,transform .18s}
+.nav-btn:hover{transform:translateX(2px)}.nav-btn.active{box-shadow:inset 3px 0 var(--pink-dark);background:linear-gradient(90deg,#fff0f3,#fff8f6)}
+.topbar{background:rgba(255,255,255,.88);box-shadow:0 4px 18px rgba(117,73,89,.025)}
+.content{padding-top:30px}.hero{background:linear-gradient(112deg,#ffe5ec 0%,#ffeadc 62%,#fff2e8 100%);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 35px rgba(199,121,145,.09);border-radius:25px;padding:34px 36px;min-height:205px}
+.hero:before{content:"";position:absolute;width:130px;height:130px;border-radius:42px;background:rgba(255,255,255,.24);right:21%;bottom:-88px;transform:rotate(28deg)}
+.hero:after{width:230px;height:230px;border-width:28px;right:5%;top:-95px}.hero p{font-size:13px;max-width:500px;color:#806b72;line-height:1.65}
+.hero-art{filter:drop-shadow(0 10px 10px rgba(166,104,122,.12));transform:rotate(-7deg);font-size:78px}
+.btn{border-radius:12px;min-height:38px;letter-spacing:.05px}.btn-primary{box-shadow:0 6px 14px rgba(207,100,135,.18)}.btn-primary:hover{box-shadow:0 9px 18px rgba(207,100,135,.22)}
+.stat,.panel,.product-card{border-color:#f1e5e8;box-shadow:0 7px 24px rgba(105,67,82,.045)}
+.stat{border-radius:18px;transition:transform .2s,box-shadow .2s}.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.stat-icon{background:linear-gradient(135deg,#fff0f3,#fff3e9);color:#c86b8a}.stat-value{letter-spacing:-.7px}
+.panel{border-radius:19px;padding:22px}.section-head{margin-top:27px}.section-head h2{letter-spacing:-.55px}
+.product-card{border-radius:18px;padding:16px;transition:transform .2s,border-color .2s,box-shadow .2s}.product-card:hover{transform:translateY(-4px);border-color:#f0cbd6;box-shadow:0 14px 28px rgba(105,67,82,.09)}
+.product-visual{border-radius:14px;background:linear-gradient(145deg,#fff0f1,#fff5ec)}.product-name{font-size:13px;letter-spacing:-.2px}
+.search-wrap input,.catalog-filter,select,.field input{border-color:#eddee3;border-radius:12px;transition:border-color .18s,box-shadow .18s;background-color:#fff}
+.search-wrap input:focus,.catalog-filter:focus,select:focus,.field input:focus{border-color:#e49ab0;box-shadow:0 0 0 3px rgba(233,140,168,.13);outline:none}
+.chip{border-radius:999px;transition:background .18s,border-color .18s,color .18s,transform .18s}.chip:hover{transform:translateY(-1px)}
+.ready-group{border-radius:16px;background:linear-gradient(145deg,#fff,#fffaf8)}.brand-pick{transition:.18s}.brand-pick:hover{transform:translateY(-1px)}
+.info-block{background:#fff8f5;border:1px solid #f7e9e6;border-radius:14px}
+.report-stat{background:linear-gradient(145deg,#fff8f7,#fffaf5);border-radius:15px}.bar-track{background:#f8e9ed}.bar-fill{background:linear-gradient(90deg,#e987a5,#ffc6a8)}
+.quiz-option{transition:border-color .18s,background .18s,transform .18s}.quiz-option:hover{transform:translateX(2px);background:#fff9fa}
+.badge{background:#eaf6ed;color:#568568;border-radius:99px;padding:4px 8px;font-size:9px;font-weight:800}
+.modal{border-radius:22px;box-shadow:0 24px 70px rgba(69,43,54,.2)}.modal-backdrop{backdrop-filter:blur(5px)}
+.field label{display:block;font-size:11px;font-weight:800;color:#76656e;margin-bottom:7px}.field label small{font-weight:500;color:#a3959c}
+.field input,.field select{width:100%;min-height:42px}.field{margin:12px 0}
+.empty{border-radius:17px;background:linear-gradient(145deg,#fffdfc,#fff8f7)}
+.mobile-nav{box-shadow:0 -8px 25px rgba(94,59,73,.06);border-top-color:#f0e2e6}
+@media(max-width:760px){.hero{padding:24px 20px;min-height:175px}.hero-art{font-size:57px}.panel{padding:17px}.content{padding-top:19px}.topbar{box-shadow:0 3px 14px rgba(117,73,89,.035)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -335,7 +371,7 @@ td strong{font-size:11px}
     <div>
       <div class="eyebrow">WELCOME TO SMARTBUY</div>
       <h1>Find everyday products<br>in just a few taps.</h1>
-      
+      <p>Check product details, plan your shopping, and compare prices from physical stores in the Philippines.</p>
       <button class="btn btn-primary" style="margin-top:17px" onclick="go('products')">Search products →</button>
       <button class="btn btn-soft" style="margin:17px 0 0 7px" onclick="go('quiz')">Take the quiz →</button>
     </div>
@@ -501,12 +537,13 @@ td strong{font-size:11px}
 </section>
 <section class="page" id="page-reports">
   <div class="eyebrow">HOUSEHOLD SPENDING ANALYSIS</div><h1>Understand your spending.</h1>
-  <div class="panel" style="margin-top:20px"><h2>Record a purchase</h2><div class="grid-2">
+  <div class="panel" style="margin-top:20px"><h2>Record a purchase</h2><p class="subtext" style="margin:5px 0 16px">Enter the amount on your receipt from an in-person store purchase.</p><div class="grid-2">
     <div class="field"><label>Product name</label><input id="manualPurchaseName" placeholder="e.g. dishwashing liquid"></div>
     <div class="field"><label>Category</label><select id="manualPurchaseCategory"><option>Household</option><option>Personal care</option><option>Food</option><option>Other essentials</option></select></div>
     <div class="field"><label>Amount paid (₱)</label><input id="manualPurchaseAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount"></div>
     <div class="field"><label>Quantity purchased</label><input id="manualPurchaseQty" type="number" min="1" step="1" value="1"></div>
-    <div class="field"><label>Store</label><select id="manualPurchaseStore"></select></div>
+    <div class="field"><label>Physical store</label><select id="manualPurchaseStore"></select></div>
+    <div class="field"><label>Branch / location <small>(optional)</small></label><input id="manualPurchaseBranch" type="text" maxlength="70" placeholder="e.g. Laoag branch, Ilocos Norte"></div>
     <div class="field"><label>Date</label><input id="manualPurchaseDate" type="date"></div>
   </div><button class="btn btn-primary" onclick="addManualPurchase()">Save purchase</button></div>
   <div class="report-grid" id="reportStats"></div>
@@ -550,8 +587,9 @@ td strong{font-size:11px}
       <div class="mini-icon" id="modalEmoji">🥫</div>
       <div><strong id="modalName">Product name</strong><small id="modalSize">Product size</small></div>
     </div>
-    <div class="field"><label>Price you saw (₱)</label><input id="priceInput" type="number" min="0.01" step="0.01" placeholder="Example: 45.50"></div>
-    <div class="field"><label>Store</label><select id="storeSelect"></select></div>
+    <div class="field"><label>Price on the shelf (₱)</label><input id="priceInput" type="number" min="0.01" step="0.01" placeholder="e.g. 45.50"></div>
+    <div class="field"><label>Physical store</label><select id="storeSelect"></select></div>
+    <div class="field"><label>Branch / location <small>(optional)</small></label><input id="storeBranch" type="text" maxlength="70" placeholder="e.g. Laoag branch, Ilocos Norte"></div>
     <div class="field"><label>Date checked</label><input id="priceDate" type="date"></div>
     
     <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="savePrice()">Save price</button></div>
@@ -563,7 +601,21 @@ td strong{font-size:11px}
 const products = [];
 let searchResults = [];
 
-const defaultStores=["SM Supermarket","Puregold","Robinsons Supermarket","WalterMart","7-Eleven","Local Grocery / Sari-sari Store"];
+const defaultStores=[
+  "SM Supermarket / SM Hypermarket",
+  "Savemore Market",
+  "Puregold",
+  "Robinsons Supermarket",
+  "WalterMart",
+  "DALI Everyday Grocery",
+  "Alfamart",
+  "7-Eleven",
+  "Shopwise",
+  "Metro Supermarket",
+  "Public Market / Palengke",
+  "Local Grocery / Sari-sari Store",
+  "Other physical store"
+];
 const state={
   prices:[],favorites:[],list:[],purchases:[],budget:0,stores:[...defaultStores]
 };
@@ -578,7 +630,7 @@ function load(){
     state.list=Array.isArray(saved.list)?saved.list:[];
     state.purchases=Array.isArray(saved.purchases)?saved.purchases:[];
     state.budget=Number(saved.budget)||0;
-    state.stores=Array.isArray(saved.stores)&&saved.stores.length?saved.stores:defaultStores;
+    state.stores=[...defaultStores];
     const cached=Array.isArray(saved.externalProducts)?saved.externalProducts:[];
     products.splice(0,products.length,...cached);
   }catch(e){console.warn("Could not load saved data",e)}
@@ -720,6 +772,7 @@ function openPriceModal(id){
   document.getElementById("modalName").textContent=p.name;
   document.getElementById("modalSize").textContent=p.brand+" · "+p.size;
   document.getElementById("priceInput").value="";
+  document.getElementById("storeBranch").value="";
   document.getElementById("priceDate").value=new Date().toISOString().slice(0,10);
   fillStoreSelect();
   document.getElementById("priceModal").classList.add("show");
@@ -733,7 +786,9 @@ function fillStoreSelect(){
 function closeModal(){document.getElementById("priceModal").classList.remove("show")}
 function savePrice(){
   const price=Number(document.getElementById("priceInput").value);
-  const store=document.getElementById("storeSelect").value;
+  const storeName=document.getElementById("storeSelect").value;
+  const branch=document.getElementById("storeBranch").value.trim();
+  const store=branch?`${storeName} — ${branch}`:storeName;
   const date=document.getElementById("priceDate").value;
   if(!price||price<=0){toast("Please enter a valid price");return}
   if(!store){toast("Please select a store");return}
@@ -886,7 +941,7 @@ const PRODUCT_GUIDE={
 function guideForName(name){const low=(name||'').toLowerCase();for(const key of Object.keys(PRODUCT_GUIDE))if(low.includes(key.toLowerCase()))return PRODUCT_GUIDE[key];return {group:'Product',ingredients:'Check the product label for active ingredients and the full ingredient list. Formulas vary by brand and variant.',health:'Follow all directions and warnings printed on the package. Avoid use if you experience irritation or an allergic reaction.',environment:'Consider the product amount, packaging, refill options, and proper disposal. Environmental effects depend on the exact formula.'};}
 function renderInfoCatalog(group,btn){if(btn){document.querySelectorAll('#page-productinfo .chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}const entries=Object.entries(PRODUCT_GUIDE).filter(([k,v])=>v.group===group);document.getElementById('infoCatalog').innerHTML=entries.map(([name,d])=>`<article class="panel"><div class="eyebrow">${d.group}</div><h2>${name}</h2><div class="info-block"><h3>Common active / notable ingredients</h3><p>${d.ingredients}</p></div><div class="info-block"><h3>Potential human health effects</h3><p>${d.health}</p></div><div class="info-block"><h3>Environmental considerations</h3><p>${d.environment}</p></div></article>`).join('')}
 function showProductInfo(id){const p=product(id);if(!p)return;const d=guideForName(p.name+' '+(p.category||''));alert(`${p.name}\n\nIngredients: ${d.ingredients}\n\nPotential health effects: ${d.health}\n\nEnvironmental impact: ${d.environment}\n\nNote: General product-category information only. Check the exact package label.`)}
-function addManualPurchase(){const name=document.getElementById('manualPurchaseName').value.trim(),category=document.getElementById('manualPurchaseCategory').value,amount=Number(document.getElementById('manualPurchaseAmount').value),quantity=Math.max(1,Number(document.getElementById('manualPurchaseQty').value)||1),store=document.getElementById('manualPurchaseStore').value,date=document.getElementById('manualPurchaseDate').value||new Date().toISOString().slice(0,10);if(!name||!Number.isFinite(amount)||amount<=0){toast('Enter a product name and valid amount');return}if(!store){toast('Choose a store');return}state.purchases.push({id:Date.now(),name,category,price:amount,quantity,store,date});persist();document.getElementById('manualPurchaseName').value='';document.getElementById('manualPurchaseAmount').value='';document.getElementById('manualPurchaseQty').value=1;toast('Purchase saved');renderReports()}
+function addManualPurchase(){const name=document.getElementById('manualPurchaseName').value.trim(),category=document.getElementById('manualPurchaseCategory').value,amount=Number(document.getElementById('manualPurchaseAmount').value),quantity=Math.max(1,Number(document.getElementById('manualPurchaseQty').value)||1),storeName=document.getElementById('manualPurchaseStore').value,branch=document.getElementById('manualPurchaseBranch').value.trim(),store=branch?`${storeName} — ${branch}`:storeName,date=document.getElementById('manualPurchaseDate').value||new Date().toISOString().slice(0,10);if(!name||!Number.isFinite(amount)||amount<=0){toast('Enter a product name and valid amount');return}if(!storeName){toast('Choose a physical store');return}state.purchases.push({id:Date.now(),name,category,price:amount,quantity,store,date});persist();document.getElementById('manualPurchaseName').value='';document.getElementById('manualPurchaseAmount').value='';document.getElementById('manualPurchaseQty').value=1;document.getElementById('manualPurchaseBranch').value='';toast('Purchase saved');renderReports()}
 function renderReports(){const vals=state.purchases.map(x=>Number(x.price)).filter(Number.isFinite),n=vals.length,sum=vals.reduce((a,b)=>a+b,0),sorted=[...vals].sort((a,b)=>a-b),mean=n?sum/n:0,median=n?(n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2):0,counts={};vals.forEach(v=>{const k=v.toFixed(2);counts[k]=(counts[k]||0)+1});const maxCount=Math.max(0,...Object.values(counts));const modes=maxCount>1?Object.keys(counts).filter(k=>counts[k]===maxCount).map(Number):[];const range=n?sorted[n-1]-sorted[0]:0,sd=n?Math.sqrt(vals.reduce((a,b)=>a+(b-mean)**2,0)/n):0;const units=state.purchases.reduce((a,x)=>a+Math.max(1,Number(x.quantity)||1),0);const stats=[['Total spent',money(sum)],['Purchases recorded',n],['Items purchased',units],['Mean',n?money(mean):'—'],['Median',n?money(median):'—'],['Mode',modes.length?modes.map(money).join(', '):'No mode'],['Range',n?money(range):'—'],['Standard deviation',n?money(sd):'—']];document.getElementById('reportStats').innerHTML=stats.map(([a,b])=>`<div class="report-stat"><small>${a}</small><strong>${b}</strong></div>`).join('');const cats={};state.purchases.forEach(x=>{const k=x.category||'Other';cats[k]=(cats[k]||0)+Number(x.price||0)});const max=Math.max(1,...Object.values(cats));document.getElementById('spendingChart').innerHTML=Object.keys(cats).length?Object.entries(cats).map(([k,v])=>`<div class="bar-row"><span>${k}</span><div class="bar-track"><div class="bar-fill" style="width:${v/max*100}%"></div></div><strong>${money(v)}</strong></div>`).join(''):'<p class="subtext">No purchases yet. Add a purchase to see your report.</p>';}
 const QUIZ=[
 {q:'Which product should never be mixed with ammonia or acidic cleaners?',a:['Laundry detergent','Bleach','Dishwashing liquid','Fabric conditioner'],c:1,e:'Bleach can release dangerous gases when mixed with ammonia or acids.'},
