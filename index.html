@@ -6,77 +6,183 @@
 <title>SmartBuy | Product Finder</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--pink:#e98ca8;--pink-dark:#d96e91;--peach:#ffc9ad;--cream:#fff8f4;--ink:#382d35;--muted:#91838a;--line:#f1e5e8;--white:#fff;--green:#659b7c;--shadow:0 8px 28px rgba(109,68,84,.07)}
+
+:root {
+  --pink:#e98ca8;
+  --pink-dark:#d96e91;
+  --peach:#ffc9ad;
+  --cream:#fff8f4;
+  --ink:#382d35;
+  --muted:#91838a;
+  --line:#f1e5e8;
+  --white:#fff;
+  --green:#659b7c;
+  --shadow:0 8px 28px rgba(109,68,84,.07);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:#fff9f7;color:var(--ink);min-height:100vh}
-button,input,select{font:inherit}button{cursor:pointer}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#fff9f7;
+  color:var(--ink);
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
 .app{min-height:100vh;display:flex}
-.sidebar{width:245px;background:#fff;position:fixed;inset:0 auto 0 0;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;z-index:20}
+.sidebar{
+  width:245px;background:#fff;position:fixed;inset:0 auto 0 0;
+  border-right:1px solid var(--line);padding:28px 18px;
+  display:flex;flex-direction:column;z-index:20;
+}
 .logo{display:flex;align-items:center;gap:11px;padding:5px 10px 32px}
-.logo-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--peach));display:grid;place-items:center;color:#fff;font-size:21px;font-weight:800}
-.logo-name{font:800 20px Manrope,sans-serif;letter-spacing:-.8px}.logo-name span{color:var(--pink-dark)}
+.logo-mark{
+  width:42px;height:42px;border-radius:14px;
+  background:linear-gradient(135deg,var(--pink),var(--peach));
+  display:grid;place-items:center;color:#fff;font-size:21px;font-weight:800;
+}
+.logo-name{font:800 20px Manrope,sans-serif;letter-spacing:-.8px}
+.logo-name span{color:var(--pink-dark)}
 .nav-label{font-size:10px;letter-spacing:1.5px;color:#b5a6ad;font-weight:800;padding:14px 12px 9px}
-.nav-btn{display:flex;align-items:center;gap:13px;width:100%;padding:12px 13px;border:0;background:transparent;border-radius:12px;color:#8d7e85;text-align:left;font-size:13px;font-weight:700;margin:2px 0;transition:.2s}
-.nav-btn:hover,.nav-btn.active{background:#fff0f2;color:var(--pink-dark)}
+.nav-btn{
+  display:flex;align-items:center;gap:13px;width:100%;padding:12px 13px;
+  border:0;background:transparent;border-radius:12px;color:#8d7e85;
+  text-align:left;font-size:13px;font-weight:700;margin:2px 0;
+  transition:.2s;
+}
+.nav-btn:hover{background:#fff5f5;color:var(--pink-dark)}
+.nav-btn.active{background:#fff0f2;color:var(--pink-dark)}
 .nav-icon{width:20px;text-align:center;font-size:17px}
 .sidebar-bottom{margin-top:auto;padding:15px 10px;color:#aa9ba2;font-size:11px;line-height:1.6}
 .main{margin-left:245px;width:calc(100% - 245px);min-height:100vh}
-.topbar{height:76px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 38px;position:sticky;top:0;z-index:10}
-.top-title{font:800 16px Manrope,sans-serif}.top-sub{font-size:11px;color:var(--muted);margin-top:3px}
-.top-right{display:flex;align-items:center;gap:12px}.today{font-size:11px;color:var(--muted)}
-.avatar{width:36px;height:36px;border-radius:12px;background:#ffede9;display:grid;place-items:center;color:#c8798e;font-weight:800}
+.topbar{
+  height:76px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;
+  justify-content:space-between;padding:0 38px;position:sticky;top:0;z-index:10;
+}
+.top-title{font:800 16px Manrope,sans-serif}
+.top-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.top-right{display:flex;align-items:center;gap:12px}
+.today{font-size:11px;color:var(--muted)}
+.avatar{
+  width:36px;height:36px;border-radius:12px;background:#ffede9;
+  display:grid;place-items:center;color:#c8798e;font-weight:800;
+}
 .content{padding:32px 38px 55px;max-width:1450px;margin:auto}
-.page{display:none;animation:fade .25s ease}.page.active{display:block}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .eyebrow{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--pink-dark);font-weight:800;margin-bottom:9px}
 h1{font:800 clamp(25px,3vw,34px) Manrope,sans-serif;letter-spacing:-1.2px}
-h2{font:800 19px Manrope,sans-serif;letter-spacing:-.5px}h3{font:800 14px Manrope,sans-serif}
+h2{font:800 19px Manrope,sans-serif;letter-spacing:-.5px}
+h3{font:800 14px Manrope,sans-serif}
 .subtext{color:var(--muted);font-size:13px;line-height:1.7;margin-top:8px}
-.hero{background:linear-gradient(115deg,#ffe8e9,#ffe9d8 72%,#fff1e8);border-radius:23px;padding:30px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;position:relative;margin-bottom:25px;min-height:185px}
-.hero:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;border:35px solid rgba(255,255,255,.25);right:8%;top:-100px}
-.hero h1{max-width:520px;line-height:1.2}.hero p{font-size:13px;color:#866c72;margin-top:10px;max-width:490px;line-height:1.7}
+.hero{
+  background:linear-gradient(115deg,#ffe8e9,#ffe9d8 72%,#fff1e8);
+  border-radius:23px;padding:30px 32px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;overflow:hidden;position:relative;
+  margin-bottom:25px;min-height:185px;
+}
+.hero:after{
+  content:"";position:absolute;width:240px;height:240px;border-radius:50%;
+  border:35px solid rgba(255,255,255,.25);right:8%;top:-100px;
+}
+.hero h1{max-width:520px;line-height:1.2}
+.hero p{font-size:13px;color:#866c72;margin-top:10px;max-width:490px;line-height:1.7}
 .hero-art{font-size:75px;position:relative;z-index:1;margin-right:25px}
-.btn{border:0;border-radius:11px;padding:11px 16px;font-size:12px;font-weight:800;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.btn-primary{background:var(--pink-dark);color:white}.btn-primary:hover{background:#c95d81;transform:translateY(-1px)}
-.btn-soft{background:#fff0f2;color:var(--pink-dark)}.btn-soft:hover{background:#ffe3e9}
-.btn-outline{background:white;border:1px solid var(--line);color:#806f77}.btn-danger{background:#fff0ed;color:#c96d62}
+.btn{
+  border:0;border-radius:11px;padding:11px 16px;font-size:12px;
+  font-weight:800;transition:.2s;display:inline-flex;align-items:center;
+  justify-content:center;gap:7px;
+}
+.btn-primary{background:var(--pink-dark);color:white}
+.btn-primary:hover{background:#c95d81;transform:translateY(-1px)}
+.btn-soft{background:#fff0f2;color:var(--pink-dark)}
+.btn-soft:hover{background:#ffe3e9}
+.btn-outline{background:white;border:1px solid var(--line);color:#806f77}
+.btn-danger{background:#fff0ed;color:#c96d62}
 .btn-small{padding:8px 11px;font-size:11px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:27px}
-.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow)}
+.stat{
+  background:white;border:1px solid var(--line);border-radius:17px;
+  padding:19px;box-shadow:var(--shadow);
+}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-icon{width:34px;height:34px;border-radius:11px;background:#fff0f2;display:grid;place-items:center;font-size:16px}
-.stat-label{font-size:11px;color:var(--muted);font-weight:700}.stat-value{font:800 23px Manrope,sans-serif;margin-top:13px}
+.stat-icon{
+  width:34px;height:34px;border-radius:11px;background:#fff0f2;
+  display:grid;place-items:center;font-size:16px;
+}
+.stat-label{font-size:11px;color:var(--muted);font-weight:700}
+.stat-value{font:800 23px Manrope,sans-serif;margin-top:13px}
 .stat-note{font-size:10px;color:#a99ba1;margin-top:5px}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 15px}
 .section-head p{font-size:11px;color:var(--muted);margin-top:4px}
-.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
+.panel{
+  background:white;border:1px solid var(--line);border-radius:17px;
+  padding:20px;box-shadow:var(--shadow);
+}
 .grid-2{display:grid;grid-template-columns:1.25fr .75fr;gap:17px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.product-card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;transition:.2s;min-width:0}
+.product-card{
+  background:white;border:1px solid var(--line);border-radius:16px;
+  padding:15px;transition:.2s;min-width:0;
+}
 .product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.product-visual{height:110px;border-radius:12px;background:linear-gradient(140deg,#fff1ef,#fff6ec);display:grid;place-items:center;font-size:43px;position:relative;margin-bottom:13px}
-.product-category{font-size:9px;color:var(--pink-dark);font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.product-visual{
+  height:110px;border-radius:12px;background:linear-gradient(140deg,#fff1ef,#fff6ec);
+  display:grid;place-items:center;font-size:43px;position:relative;margin-bottom:13px;
+}
+.product-category{
+  font-size:9px;color:var(--pink-dark);font-weight:800;text-transform:uppercase;
+  letter-spacing:.8px;
+}
 .product-name{font:800 13px Manrope,sans-serif;margin-top:5px;line-height:1.4}
 .product-size{font-size:10px;color:var(--muted);margin-top:4px}
-.product-actions{display:flex;gap:7px;margin-top:12px}.product-actions button{flex:1}
-.heart{position:absolute;top:9px;right:9px;width:28px;height:28px;border:0;border-radius:9px;background:white;color:#c6aab4;font-size:15px}
+.product-price{font:800 15px Manrope,sans-serif;margin-top:12px}
+.product-price small{font:500 10px 'DM Sans';color:var(--muted)}
+.product-actions{display:flex;gap:7px;margin-top:12px}
+.product-actions button{flex:1}
+.heart{
+  position:absolute;top:9px;right:9px;width:28px;height:28px;border:0;
+  border-radius:9px;background:white;color:#c6aab4;font-size:15px;
+}
 .heart.saved{color:#e16e91}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
 .search-wrap{position:relative;flex:1;min-width:190px}
-.search-wrap input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 13px 12px 38px;outline:none;background:white;font-size:12px}
+.search-wrap input{
+  width:100%;border:1px solid var(--line);border-radius:11px;
+  padding:12px 13px 12px 38px;outline:none;background:white;font-size:12px;
+}
 .search-wrap span{position:absolute;left:13px;top:10px;color:#a997a0}
-select,.field input{border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;background:white;color:var(--ink);font-size:12px}
+select,.field input{
+  border:1px solid var(--line);border-radius:10px;padding:11px 12px;
+  outline:none;background:white;color:var(--ink);font-size:12px;
+}
 select:focus,input:focus{border-color:#e9a1b5}
 .category-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
-.chip{padding:8px 12px;border-radius:30px;border:1px solid var(--line);background:white;color:#93828a;font-size:10px;font-weight:700}
+.chip{
+  padding:8px 12px;border-radius:30px;border:1px solid var(--line);
+  background:white;color:#93828a;font-size:10px;font-weight:700;
+}
 .chip.active{background:#fff0f2;border-color:#f6d6df;color:var(--pink-dark)}
-.empty{text-align:center;padding:38px 15px;color:var(--muted);border:1px dashed #eddde2;border-radius:15px;background:#fffdfc}
-.empty-icon{font-size:35px;margin-bottom:10px}.empty h3{color:var(--ink);margin-bottom:5px}
-.list-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #f6edef}
+.empty{
+  text-align:center;padding:38px 15px;color:var(--muted);
+  border:1px dashed #eddde2;border-radius:15px;background:#fffdfc;
+}
+.empty-icon{font-size:35px;margin-bottom:10px}
+.empty h3{color:var(--ink);margin-bottom:5px}
+.list-row{
+  display:flex;align-items:center;gap:12px;padding:13px 0;
+  border-bottom:1px solid #f6edef;
+}
 .list-row:last-child{border-bottom:0}
-.mini-icon{width:42px;height:42px;border-radius:12px;background:#fff1ed;display:grid;place-items:center;font-size:21px;flex-shrink:0}
-.row-info{flex:1;min-width:0}.row-info strong{display:block;font-size:12px}
+.mini-icon{
+  width:42px;height:42px;border-radius:12px;background:#fff1ed;
+  display:grid;place-items:center;font-size:21px;flex-shrink:0;
+}
+.row-info{flex:1;min-width:0}
+.row-info strong{display:block;font-size:12px}
 .row-info small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 .row-price{font-weight:800;font-size:12px;white-space:nowrap}
 .progress{height:9px;background:#f8ecee;border-radius:20px;overflow:hidden;margin:13px 0}
@@ -85,27 +191,46 @@ select:focus,input:focus{border-color:#e9a1b5}
 .budget-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
 .field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
 .field label{font-size:11px;font-weight:800;color:#7c6c74}
-.field input,.field select{width:100%}.field-note{font-size:10px;color:var(--muted);line-height:1.5}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:500px}
+.field input,.field select{width:100%}
+.field-note{font-size:10px;color:var(--muted);line-height:1.5}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:500px}
 th{text-align:left;font-size:10px;color:#a29199;padding:12px;border-bottom:1px solid var(--line)}
 td{padding:13px 12px;font-size:11px;border-bottom:1px solid #f6edef}
 td strong{font-size:11px}
-.badge{display:inline-block;padding:5px 8px;border-radius:20px;background:#eff8f1;color:#639477;font-size:9px;font-weight:800}
-.modal-backdrop{position:fixed;inset:0;background:rgba(49,35,43,.38);display:none;align-items:center;justify-content:center;padding:15px;z-index:50}
+.badge{
+  display:inline-block;padding:5px 8px;border-radius:20px;
+  background:#eff8f1;color:#639477;font-size:9px;font-weight:800;
+}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(49,35,43,.38);
+  display:none;align-items:center;justify-content:center;padding:15px;z-index:50;
+}
 .modal-backdrop.show{display:flex}
-.modal{width:100%;max-width:450px;background:white;border-radius:20px;padding:24px;box-shadow:0 20px 70px rgba(55,35,44,.2);max-height:90vh;overflow:auto;animation:fade .2s ease}
+.modal{
+  width:100%;max-width:450px;background:white;border-radius:20px;
+  padding:24px;box-shadow:0 20px 70px rgba(55,35,44,.2);
+  max-height:90vh;overflow:auto;animation:fade .2s ease;
+}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .close{border:0;background:#fff1f2;width:30px;height:30px;border-radius:9px;color:#bd7189}
 .modal-product{display:flex;gap:12px;align-items:center;padding:12px;background:#fff7f5;border-radius:12px}
-.modal-product .mini-icon{width:50px;height:50px}.modal-product strong{font-size:13px}
+.modal-product .mini-icon{width:50px;height:50px}
+.modal-product strong{font-size:13px}
 .modal-product small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
-.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions button{flex:1}
+.modal-actions{display:flex;gap:8px;margin-top:18px}
+.modal-actions button{flex:1}
 .mobile-nav{display:none}
-.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#44333c;color:white;padding:12px 18px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:100}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  background:#44333c;color:white;padding:12px 18px;border-radius:12px;
+  font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:100;
+}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .guide-card{padding:17px;border-radius:14px;background:#fff7f4;border:1px solid #f6e9e5}
 .guide-number{font:800 22px Manrope;color:var(--pink-dark);margin-bottom:9px}
 .guide-card p{font-size:11px;color:#88777e;line-height:1.7;margin-top:6px}
+
 .catalog-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:25px 0 12px;flex-wrap:wrap}
 .catalog-heading p{font-size:11px;color:var(--muted);margin-top:4px}
 .catalog-filter{max-width:260px;width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;font-size:12px;outline:none}
@@ -118,139 +243,330 @@ td strong{font-size:11px}
 .product-visual img{width:100%;height:100%;object-fit:contain;padding:8px}
 .product-card .price-entry{width:100%;margin-top:7px}
 @media(max-width:760px){.ready-catalog{grid-template-columns:1fr}.catalog-filter{max-width:none}}
-@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){
-.sidebar{display:none}.main{margin-left:0;width:100%;padding-bottom:75px}
-.topbar{height:65px;padding:0 18px}.content{padding:22px 16px 35px}
-.today{display:none}.hero{padding:24px 20px;min-height:160px}
-.hero-art{font-size:54px;margin:0}.hero h1{font-size:25px}
-.stats{gap:10px}.stat{padding:14px}.stat-value{font-size:20px}
-.grid-2,.grid-3{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product-card{padding:10px}.product-visual{height:90px;font-size:36px}
-.product-name{font-size:12px}.product-actions{flex-direction:column}
-.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:66px;background:rgba(255,255,255,.97);border-top:1px solid var(--line);justify-content:space-around;align-items:center;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
-.mobile-nav button{border:0;background:none;color:#a18e97;font-size:9px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}
-.mobile-nav button span{font-size:18px}.mobile-nav button.active{color:var(--pink-dark)}
-.section-head{align-items:flex-start}
+@media(max-width:1050px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:380px){.product-grid{grid-template-columns:1fr 1fr}.hero-art{display:none}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  .sidebar{display:none}
+  .main{margin-left:0;width:100%;padding-bottom:75px}
+  .topbar{height:65px;padding:0 18px}
+  .content{padding:22px 16px 35px}
+  .today{display:none}
+  .hero{padding:24px 20px;min-height:160px}
+  .hero-art{font-size:54px;margin:0}
+  .hero h1{font-size:25px}
+  .stats{gap:10px}
+  .stat{padding:14px}
+  .stat-value{font-size:20px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-card{padding:10px}
+  .product-visual{height:90px;font-size:36px}
+  .product-name{font-size:12px}
+  .product-actions{flex-direction:column}
+  .mobile-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;height:66px;
+    background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+    justify-content:space-around;align-items:center;z-index:30;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .mobile-nav button{
+    border:0;background:none;color:#a18e97;font-size:9px;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .mobile-nav button span{font-size:18px}
+  .mobile-nav button.active{color:var(--pink-dark)}
+  .section-head{align-items:flex-start}
+}
+@media(max-width:380px){
+  .product-grid{grid-template-columns:1fr 1fr}
+  .hero-art{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+}
+
+#loadingScreen{position:fixed;inset:0;background:linear-gradient(135deg,#ffe5ec,#ffeadb);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:9999;transition:opacity .45s ease,visibility .45s ease}
+#loadingScreen.hide{opacity:0;visibility:hidden;pointer-events:none}.load-mark{width:76px;height:76px;border-radius:25px;background:linear-gradient(135deg,var(--pink),var(--peach));display:grid;place-items:center;color:white;font:800 34px Manrope;box-shadow:0 12px 30px #d96e9133}.load-name{font:800 27px Manrope;margin-top:15px}.load-name span{color:var(--pink-dark)}.load-track{width:150px;height:5px;border-radius:10px;background:#ffffffa8;margin-top:20px;overflow:hidden}.load-track i{display:block;width:45%;height:100%;background:var(--pink-dark);border-radius:10px;animation:loading 1s ease-in-out infinite alternate}@keyframes loading{to{transform:translateX(120%)}}
+.report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.report-stat{background:#fff7f6;border:1px solid var(--line);border-radius:14px;padding:15px}.report-stat small{display:block;color:var(--muted);font-size:11px}.report-stat strong{display:block;font:800 20px Manrope;margin-top:7px}.bar-row{display:grid;grid-template-columns:120px 1fr 85px;gap:10px;align-items:center;margin:12px 0;font-size:12px}.bar-track{height:12px;background:#f8e9ec;border-radius:20px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--peach));border-radius:20px}.quiz-option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 15px;margin:9px 0;color:var(--ink)}.quiz-option:hover{border-color:var(--pink)}.quiz-option.correct{background:#eaf7ef;border-color:#7eb68f}.quiz-option.wrong{background:#fff0ef;border-color:#e89a9a}.info-block{padding:14px;border-radius:13px;background:#fff8f5;margin:10px 0}.info-block h3{margin-bottom:6px}.info-block p{font-size:13px;line-height:1.6;color:#6f6269}.loading-screen-note{font-size:12px;color:#8d7e85;margin-top:8px}
+@media(max-width:650px){.report-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar-row{grid-template-columns:90px 1fr 70px;font-size:10px}}
 </style>
 </head>
 <body>
+<div id="loadingScreen"><div class="load-mark">S</div><div class="load-name">smart<span>buy</span></div><div class="load-track"><i></i></div></div>
 <div class="app">
 <aside class="sidebar">
-  <div class="logo"><div class="logo-mark">S</div><div class="logo-name">smart<span>buy</span></div></div>
+  <div class="logo">
+    <div class="logo-mark">S</div>
+    <div class="logo-name">smart<span>buy</span></div>
+  </div>
   <div class="nav-label">MAIN MENU</div>
   <button class="nav-btn active" data-page="overview"><span class="nav-icon">⌂</span>Overview</button>
   <button class="nav-btn" data-page="products"><span class="nav-icon">▦</span>Products</button>
+  <button class="nav-btn" data-page="productinfo"><span class="nav-icon">ⓘ</span>Product information</button>
+  
   <div class="nav-label">MY SHOPPING</div>
   <button class="nav-btn" data-page="budget"><span class="nav-icon">₱</span>My budget</button>
   <button class="nav-btn" data-page="list"><span class="nav-icon">☷</span>Shopping list</button>
   <button class="nav-btn" data-page="favorites"><span class="nav-icon">♡</span>Favorites</button>
   <button class="nav-btn" data-page="history"><span class="nav-icon">◷</span>Purchase history</button>
+  <button class="nav-btn" data-page="reports"><span class="nav-icon">▥</span>Spending report</button>
   <div class="nav-label">MORE</div>
   <button class="nav-btn" data-page="guide"><span class="nav-icon">ⓘ</span>Shopping guide</button>
-  <div class="sidebar-bottom">SMARTBUY<br>Find products easily. Learn before you buy.</div>
+  <button class="nav-btn" data-page="quiz"><span class="nav-icon">✓</span>Quiz</button>
+  
 </aside>
+
 <main class="main">
 <header class="topbar">
-  <div><div class="top-title" id="topTitle">Overview</div><div class="top-sub">Search everyday household and personal care products</div></div>
-  <div class="top-right"><div class="today" id="todayText"></div><div class="avatar">S</div></div>
+  <div>
+    <div class="top-title" id="topTitle">Overview</div>
+    
+  </div>
+  <div class="top-right">
+    <div class="today" id="todayText"></div>
+    <div class="avatar">S</div>
+  </div>
 </header>
+
 <div class="content">
+
 <section class="page active" id="page-overview">
   <div class="hero">
-    <div><div class="eyebrow">WELCOME TO SMARTBUY</div><h1>Find everyday products<br>in just a few taps.</h1>
-    <p>Search household and personal care products by name or brand. View product photos, save your favorites, and build your own product list.</p>
-    <button class="btn btn-primary" style="margin-top:17px" onclick="go('products')">Search products →</button></div>
+    <div>
+      <div class="eyebrow">WELCOME TO SMARTBUY</div>
+      <h1>Find everyday products<br>in just a few taps.</h1>
+      
+      <button class="btn btn-primary" style="margin-top:17px" onclick="go('products')">Search products →</button>
+      <button class="btn btn-soft" style="margin:17px 0 0 7px" onclick="go('quiz')">Take the quiz →</button>
+    </div>
     <div class="hero-art">🛍️</div>
   </div>
+
   <div class="stats">
-    <div class="stat"><div class="stat-top"><span class="stat-label">Products found</span><span class="stat-icon">▦</span></div><div class="stat-value" id="statProducts">0</div><div class="stat-note">In your product catalog</div></div>
-    <div class="stat"><div class="stat-top"><span class="stat-label">Search results</span><span class="stat-icon">⌕</span></div><div class="stat-value" id="statSearchResults">0</div><div class="stat-note">From your latest search</div></div>
-    <div class="stat"><div class="stat-top"><span class="stat-label">Favorites</span><span class="stat-icon">♡</span></div><div class="stat-value" id="statFavorites">0</div><div class="stat-note">Products you saved</div></div>
-    <div class="stat"><div class="stat-top"><span class="stat-label">Shopping list</span><span class="stat-icon">☷</span></div><div class="stat-value" id="statList">0</div><div class="stat-note">Items on your list</div></div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-label">Products found</span><span class="stat-icon">▦</span></div>
+      <div class="stat-value" id="statProducts">0</div>
+      <div class="stat-note">In your product catalog</div>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-label">Search results</span><span class="stat-icon">⌕</span></div>
+      <div class="stat-value" id="statSearchResults">0</div>
+      <div class="stat-note">From your latest search</div>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-label">Favorites</span><span class="stat-icon">♡</span></div>
+      <div class="stat-value" id="statFavorites">0</div>
+      <div class="stat-note">Products you saved</div>
+    </div>
+    <div class="stat">
+      <div class="stat-top"><span class="stat-label">Shopping list</span><span class="stat-icon">☷</span></div>
+      <div class="stat-value" id="statList">0</div>
+      <div class="stat-note">Items on your list</div>
+    </div>
   </div>
+
   <div class="grid-2">
-    <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>Recently searched products</h2><p>Products from your latest searches</p></div><button class="btn btn-soft btn-small" onclick="go('products')">Search more</button></div><div id="recentPrices"></div></div>
-    <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>Your saved products</h2><p>Keep useful products in one place</p></div></div><div class="budget-number" id="dashBudget">0</div><div class="budget-meta"><span>Favorite products</span><span id="dashBudgetMeta">0 saved</span></div><div class="progress"><div class="progress-bar" id="dashProgress" style="width:0%"></div></div><button class="btn btn-soft btn-small" onclick="go('favorites')">View favorites →</button></div>
+    <div class="panel">
+      <div class="section-head" style="margin-top:0">
+        <div><h2>Recently searched products</h2><p>Products from your latest searches</p></div>
+        <button class="btn btn-soft btn-small" onclick="go('products')">Search more</button>
+      </div>
+      <div id="recentPrices"></div>
+    </div>
+    <div class="panel">
+      <div class="section-head" style="margin-top:0">
+        <div><h2>Your saved products</h2><p>Keep useful products in one place</p></div>
+      </div>
+      <div class="budget-number" id="dashBudget">0</div>
+      <div class="budget-meta"><span>Favorite products</span><span id="dashBudgetMeta">0 saved</span></div>
+      <div class="progress"><div class="progress-bar" id="dashProgress" style="width:0%"></div></div>
+      <button class="btn btn-soft btn-small" onclick="go('favorites')">View favorites →</button>
+    </div>
   </div>
-  <div class="section-head"><div><h2>Recently found products</h2><p>Photos from your product searches</p></div><button class="btn btn-outline btn-small" onclick="go('products')">See catalog →</button></div>
+
+  <div class="section-head">
+    <div><h2>Recently found products</h2><p>Photos from your product searches</p></div>
+    <button class="btn btn-outline btn-small" onclick="go('products')">See catalog →</button>
+  </div>
   <div class="product-grid" id="featuredProducts"><div class="empty" style="grid-column:1/-1"><div class="empty-icon">⌕</div><h3>Search for products</h3><p>Live product results will appear here after your first search.</p></div></div>
 </section>
+
 <section class="page" id="page-products">
-  <div class="eyebrow">PRODUCT FINDER</div><h1>What product are you looking for?</h1>
-  <p class="subtext">Search common household and personal care products, or choose a ready-made brand below. Product photos are fetched from real product listings. You enter the price you see at your own store.</p>
-  <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="productSearch" placeholder="e.g. dishwashing liquid, shampoo, toothpaste..." onkeydown="if(event.key==='Enter')searchProducts()"></div><button class="btn btn-primary" type="button" onclick="searchProducts()">Search</button></div>
-  <div class="field-note" style="margin:4px 0 8px">Quick search — tap a product category, choose a brand below, or type your own search:</div>
+  <div class="eyebrow">PRODUCT FINDER</div>
+  <h1>What product are you looking for?</h1>
+  
+  <div class="toolbar">
+    <div class="search-wrap"><span>⌕</span><input id="productSearch" placeholder="e.g. dishwashing liquid, shampoo, toothpaste..." onkeydown="if(event.key==='Enter')searchProducts()"></div>
+    <button class="btn btn-primary" type="button" onclick="searchProducts()">Search</button>
+
+  </div>
+  
   <div class="category-row" style="margin-top:8px" id="quickSearches">
     <button class="chip" onclick="quickSearch('laundry detergent')">Laundry detergent</button><button class="chip" onclick="quickSearch('dishwashing liquid')">Dishwashing liquid</button><button class="chip" onclick="quickSearch('bleach')">Bleach</button><button class="chip" onclick="quickSearch('fabric conditioner')">Fabric conditioner</button><button class="chip" onclick="quickSearch('toilet cleaner')">Toilet cleaner</button><button class="chip" onclick="quickSearch('all purpose cleaner')">All-purpose cleaner</button><button class="chip" onclick="quickSearch('floor cleaner')">Floor cleaner</button><button class="chip" onclick="quickSearch('glass cleaner')">Glass cleaner</button><button class="chip" onclick="quickSearch('air freshener')">Air freshener</button><button class="chip" onclick="quickSearch('insect repellent')">Insect repellent</button><button class="chip" onclick="quickSearch('shampoo')">Shampoo</button><button class="chip" onclick="quickSearch('conditioner')">Conditioner</button><button class="chip" onclick="quickSearch('bath soap')">Bath soap</button><button class="chip" onclick="quickSearch('toothpaste')">Toothpaste</button><button class="chip" onclick="quickSearch('deodorant')">Deodorant</button><button class="chip" onclick="quickSearch('body lotion')">Body lotion</button><button class="chip" onclick="quickSearch('facial cleanser')">Facial cleanser</button><button class="chip" onclick="quickSearch('sunscreen')">Sunscreen</button><button class="chip" onclick="quickSearch('hand sanitizer')">Hand sanitizer</button><button class="chip" onclick="quickSearch('body wash')">Body wash</button>
   </div>
-  <div class="catalog-heading"><div><h2>Ready-made products by brand</h2><p>Choose a product and brand. SmartBuy will search for its real product photo.</p></div><input id="catalogFilter" class="catalog-filter" placeholder="Filter product or brand..." oninput="renderReadyCatalog" aria-label="Filter ready-made products"></div>
+  <div class="catalog-heading"><div><h2>Browse by brand</h2></div><input id="catalogFilter" class="catalog-filter" placeholder="Filter product or brand..." oninput="renderReadyCatalog()" aria-label="Filter ready-made products"></div>
   <div id="readyCatalog" class="ready-catalog"></div>
   <div id="productSearchStatus" aria-live="polite"></div>
-  <div class="category-row" id="categoryFilters"></div><div class="product-grid" id="allProducts"></div>
+  <div class="category-row" id="categoryFilters"></div>
+  <div class="product-grid" id="allProducts"></div>
 </section>
+
 <section class="page" id="page-compare">
-  <div class="eyebrow">SMART COMPARISON</div><h1>Compare your options.</h1><p class="subtext">Compare saved prices from different stores or compare two products side by side.</p>
+  <div class="eyebrow">SMART COMPARISON</div>
+  <h1>Compare your options.</h1>
+  
   <div class="grid-2" style="margin-top:22px">
-    <div class="panel"><h2>Compare store prices</h2><p class="subtext">Choose a product to see the prices you have recorded at different stores.</p><div class="field"><label>Choose product</label><select id="compareProduct" onchange="renderStoreComparison()"></select></div><div id="storeComparison"></div></div>
-    <div class="panel"><h2>Compare two products</h2><p class="subtext">Select two items to view their saved prices.</p><div class="field"><label>First product</label><select id="compareA" onchange="renderProductComparison()"></select></div><div class="field"><label>Second product</label><select id="compareB" onchange="renderProductComparison()"></select></div><div id="productComparison"></div></div>
+    <div class="panel">
+      <h2>Compare store prices</h2>
+      
+      <div class="field"><label>Choose product</label><select id="compareProduct" onchange="renderStoreComparison()"></select></div>
+      <div id="storeComparison"></div>
+    </div>
+    <div class="panel">
+      <h2>Compare two products</h2>
+      
+      <div class="field"><label>First product</label><select id="compareA" onchange="renderProductComparison()"></select></div>
+      <div class="field"><label>Second product</label><select id="compareB" onchange="renderProductComparison()"></select></div>
+      <div id="productComparison"></div>
+    </div>
   </div>
 </section>
+
 <section class="page" id="page-budget">
-  <div class="eyebrow">BUDGET PLANNER</div><h1>Plan your spending.</h1><p class="subtext">Set a budget and record purchases to keep track of your expenses.</p>
+  <div class="eyebrow">BUDGET PLANNER</div>
+  <h1>Plan your spending.</h1>
+  
   <div class="grid-2" style="margin-top:22px">
-    <div class="panel"><h2>Budget overview</h2><div class="budget-number" id="budgetRemaining">₱0.00</div><p class="subtext">Remaining budget</p><div class="progress"><div class="progress-bar" id="budgetProgress"></div></div><div class="budget-meta"><span id="budgetSpent">Spent: ₱0.00</span><span id="budgetTotal">Budget: ₱0.00</span></div><div class="field" style="margin-top:24px"><label>Set your shopping budget (₱)</label><input type="number" id="budgetInput" min="0" placeholder="Enter your budget"></div><button class="btn btn-primary" onclick="saveBudget()">Save budget</button></div>
-    <div class="panel"><h2>Spending summary</h2><div class="list-row"><div class="mini-icon">🧾</div><div class="row-info"><strong>Total recorded purchases</strong><small>Based on your purchase history</small></div><div class="row-price" id="purchaseCount">0</div></div><div class="list-row"><div class="mini-icon">₱</div><div class="row-info"><strong>Total spent</strong><small>Recorded purchase amounts</small></div><div class="row-price" id="totalSpent">₱0.00</div></div><div class="list-row"><div class="mini-icon">🛒</div><div class="row-info"><strong>Items in shopping list</strong><small>Items you still need to buy</small></div><div class="row-price" id="budgetListCount">0</div></div><p class="field-note" style="margin-top:17px">Your budget is calculated from purchases you record in SmartBuy. Saving a store price does not automatically count as a purchase.</p></div>
+    <div class="panel">
+      <h2>Budget overview</h2>
+      <div class="budget-number" id="budgetRemaining">₱0.00</div>
+      <p class="subtext">Remaining budget</p>
+      <div class="progress"><div class="progress-bar" id="budgetProgress"></div></div>
+      <div class="budget-meta"><span id="budgetSpent">Spent: ₱0.00</span><span id="budgetTotal">Budget: ₱0.00</span></div>
+      <div class="field" style="margin-top:24px">
+        <label>Set your shopping budget (₱)</label>
+        <input type="number" id="budgetInput" min="0" placeholder="Enter your budget">
+      </div>
+      <button class="btn btn-primary" onclick="saveBudget()">Save budget</button>
+    </div>
+    <div class="panel">
+      <h2>Spending summary</h2>
+      <div class="list-row"><div class="mini-icon">🧾</div><div class="row-info"><strong>Total recorded purchases</strong><small>Based on your purchase history</small></div><div class="row-price" id="purchaseCount">0</div></div>
+      <div class="list-row"><div class="mini-icon">₱</div><div class="row-info"><strong>Total spent</strong><small>Recorded purchase amounts</small></div><div class="row-price" id="totalSpent">₱0.00</div></div>
+      <div class="list-row"><div class="mini-icon">🛒</div><div class="row-info"><strong>Items in shopping list</strong><small>Items you still need to buy</small></div><div class="row-price" id="budgetListCount">0</div></div>
+      <button class="btn btn-soft btn-small" onclick="go('reports')">Open spending report →</button>
+    </div>
   </div>
 </section>
+
 <section class="page" id="page-list">
-  <div class="eyebrow">SHOPPING CHECKLIST</div><h1>Your shopping list.</h1><p class="subtext">Keep track of the products you plan to buy.</p>
-  <div class="panel" style="margin-top:22px"><div style="display:flex;gap:9px;flex-wrap:wrap"><div class="search-wrap"><span>＋</span><input id="listSearch" placeholder="Search previously found products to add..." oninput="renderListSuggestions()"></div></div><div id="listSuggestions"></div><div class="section-head"><div><h2>My items</h2><p>Tap the checkbox when an item is completed</p></div><button class="btn btn-outline btn-small" onclick="clearCompleted()">Clear completed</button></div><div id="shoppingItems"></div></div>
+  <div class="eyebrow">SHOPPING CHECKLIST</div>
+  <h1>Your shopping list.</h1>
+  
+  <div class="panel" style="margin-top:22px">
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <div class="search-wrap"><span>＋</span><input id="listSearch" placeholder="Search previously found products to add..." oninput="renderListSuggestions()"></div>
+    </div>
+    <div id="listSuggestions"></div>
+    <div class="section-head"><div><h2>My items</h2><p>Tap the checkbox when an item is completed</p></div><button class="btn btn-outline btn-small" onclick="clearCompleted()">Clear completed</button></div>
+    <div id="shoppingItems"></div>
+  </div>
 </section>
-<section class="page" id="page-favorites"><div class="eyebrow">SAVED PRODUCTS</div><h1>Your favorites.</h1><p class="subtext">Products you marked for quick access.</p><div class="product-grid" id="favoriteProducts" style="margin-top:22px"></div></section>
+
+<section class="page" id="page-favorites">
+  <div class="eyebrow">SAVED PRODUCTS</div>
+  <h1>Your favorites.</h1>
+  
+  <div class="product-grid" id="favoriteProducts" style="margin-top:22px"></div>
+</section>
+
 <section class="page" id="page-history">
-  <div class="eyebrow">YOUR RECORDS</div><h1>Purchase history.</h1><p class="subtext">Review the purchases you have recorded.</p>
-  <div class="panel" style="margin-top:22px"><div class="section-head" style="margin-top:0"><div><h2>Recorded purchases</h2><p>Your saved purchase entries</p></div><span class="badge" id="historyCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>STORE</th><th>DATE</th><th>PRICE</th><th>ACTION</th></tr></thead><tbody id="historyTable"></tbody></table></div><div id="historyEmpty"></div></div>
+  <div class="eyebrow">YOUR RECORDS</div>
+  <h1>Purchase history.</h1>
+  
+  <div class="panel" style="margin-top:22px">
+    <div class="section-head" style="margin-top:0"><div><h2>Recorded purchases</h2><p>Your saved purchase entries</p></div><span class="badge" id="historyCount">0 records</span></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>PRODUCT</th><th>STORE</th><th>DATE</th><th>PRICE</th><th>ACTION</th></tr></thead><tbody id="historyTable"></tbody></table>
+    </div>
+    <div id="historyEmpty"></div>
+  </div>
+</section>
+
+<section class="page" id="page-productinfo">
+  <div class="eyebrow">CONSUMER EDUCATION</div><h1>Know what is inside your products.</h1>
+  
+  <div class="category-row" style="margin-top:18px"><button class="chip active" onclick="renderInfoCatalog('Household',this)">Household products (10)</button><button class="chip" onclick="renderInfoCatalog('Personal care',this)">Personal care products (10)</button></div>
+  <div id="infoCatalog" class="grid-2" style="margin-top:18px"></div>
+</section>
+<section class="page" id="page-reports">
+  <div class="eyebrow">HOUSEHOLD SPENDING ANALYSIS</div><h1>Understand your spending.</h1>
+  <div class="panel" style="margin-top:20px"><h2>Record a purchase</h2><div class="grid-2">
+    <div class="field"><label>Product name</label><input id="manualPurchaseName" placeholder="e.g. dishwashing liquid"></div>
+    <div class="field"><label>Category</label><select id="manualPurchaseCategory"><option>Household</option><option>Personal care</option><option>Food</option><option>Other essentials</option></select></div>
+    <div class="field"><label>Amount paid (₱)</label><input id="manualPurchaseAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount"></div>
+    <div class="field"><label>Quantity purchased</label><input id="manualPurchaseQty" type="number" min="1" step="1" value="1"></div>
+    <div class="field"><label>Store</label><select id="manualPurchaseStore"></select></div>
+    <div class="field"><label>Date</label><input id="manualPurchaseDate" type="date"></div>
+  </div><button class="btn btn-primary" onclick="addManualPurchase()">Save purchase</button></div>
+  <div class="report-grid" id="reportStats"></div>
+  <div class="grid-2" style="margin-top:18px"><div class="panel"><h2>Spending by category</h2><div id="spendingChart" style="margin-top:16px"></div></div><div class="panel"><h2>What the statistics mean</h2><div class="info-block"><h3>Mean</h3><p>Average amount spent per recorded purchase.</p></div><div class="info-block"><h3>Median</h3><p>Middle purchase amount after sorting from lowest to highest.</p></div><div class="info-block"><h3>Mode</h3><p>Most repeated purchase amount. If no amount repeats, no mode is shown.</p></div><div class="info-block"><h3>Range</h3><p>Difference between the highest and lowest purchase amount.</p></div><div class="info-block"><h3>Standard deviation</h3><p>Shows how spread out the purchase amounts are around the mean.</p></div></div></div>
+</section>
+<section class="page" id="page-quiz">
+ <div class="eyebrow">SMARTBUY QUIZ</div><h1>Test your knowledge.</h1>
+ <div class="panel" style="margin-top:20px"><div class="section-head" style="margin-top:0"><div><h2 id="quizProgress">Question 1 of 10</h2><p id="quizScore">Score: 0</p></div></div><div class="progress"><div class="progress-bar" id="quizBar" style="width:10%"></div></div><h2 id="quizQuestion" style="margin-top:20px"></h2><div id="quizOptions" style="margin-top:12px"></div><p id="quizFeedback" class="subtext" aria-live="polite"></p><button class="btn btn-primary" id="quizNext" onclick="nextQuiz()" style="display:none;margin-top:12px">Next question →</button><button class="btn btn-soft" id="quizRestart" onclick="restartQuiz()" style="display:none;margin-top:12px">Try again</button></div>
 </section>
 <section class="page" id="page-guide">
-  <div class="eyebrow">SMART SHOPPING TIPS</div><h1>A little guide to smarter shopping.</h1><p class="subtext">Simple ways to use SmartBuy and make more informed shopping decisions.</p>
+  <div class="eyebrow">SMART SHOPPING TIPS</div>
+  <h1>A little guide to smarter shopping.</h1>
+  
   <div class="grid-3" style="margin-top:22px">
-    <div class="guide-card"><div class="guide-number">01</div><h3>Search before you shop</h3><p>Browse the product catalog first so you can find the item you need without having to type its full name.</p></div>
-    <div class="guide-card"><div class="guide-number">02</div><h3>Record store prices</h3><p>Enter the price you see at a store. Choose the store and save the date so you can review the record later.</p></div>
-    <div class="guide-card"><div class="guide-number">03</div><h3>Compare your options</h3><p>Check your saved prices to see which recorded store price is lower. Make sure the product sizes match.</p></div>
-    <div class="guide-card"><div class="guide-number">04</div><h3>Set a budget</h3><p>Enter a shopping budget and record purchases to keep track of your spending.</p></div>
-    <div class="guide-card"><div class="guide-number">05</div><h3>Make a checklist</h3><p>Add products to your shopping list and mark them as completed as you shop.</p></div>
-    <div class="guide-card"><div class="guide-number">06</div><h3>Check the details</h3><p>Compare the product brand, size, quantity, and packaging before deciding which price is better.</p></div>
+    <div class="guide-card"><div class="guide-number">01</div><h3>Search before you shop</h3><p>Find products before shopping.</p></div>
+    <div class="guide-card"><div class="guide-number">02</div><h3>Record store prices</h3><p>Save prices from your chosen store.</p></div>
+    <div class="guide-card"><div class="guide-number">03</div><h3>Compare your options</h3><p>Compare prices and package sizes.</p></div>
+    <div class="guide-card"><div class="guide-number">04</div><h3>Set a budget</h3><p>Set a budget and record expenses.</p></div>
+    <div class="guide-card"><div class="guide-number">05</div><h3>Make a checklist</h3><p>List essentials and tick bought items.</p></div>
+    <div class="guide-card"><div class="guide-number">06</div><h3>Check the details</h3><p>Check ingredients, size, warnings, and packaging.</p></div>
   </div>
-  <div class="panel" style="margin-top:18px"><h2>About SmartBuy</h2><p class="subtext">SmartBuy searches external product listings. Search coverage depends on the connected provider. Store prices you record are your own observations and may differ by branch, location, and date.</p></div>
 </section>
+
 </div>
 </main>
 </div>
+
 <nav class="mobile-nav">
-  <button class="active" data-page="overview"><span>⌂</span>Home</button><button data-page="products"><span>▦</span>Products</button><button data-page="compare"><span>⇄</span>Compare</button><button data-page="list"><span>☷</span>List</button><button data-page="budget"><span>₱</span>Budget</button>
+  <button class="active" data-page="overview"><span>⌂</span>Home</button>
+  <button data-page="products"><span>▦</span>Products</button>
+  <button data-page="compare"><span>⇄</span>Compare</button>
+  <button data-page="list"><span>☷</span>List</button>
+  <button data-page="budget"><span>₱</span>Budget</button>
+  <button data-page="quiz"><span>✓</span>Quiz</button>
 </nav>
+
 <div class="modal-backdrop" id="priceModal" onclick="if(event.target===this)closeModal()">
-  <div class="modal"><div class="modal-head"><h2>Record a store price</h2><button class="close" onclick="closeModal()">✕</button></div>
-    <div class="modal-product"><div class="mini-icon" id="modalEmoji">🥫</div><div><strong id="modalName">Product name</strong><small id="modalSize">Product size</small></div></div>
+  <div class="modal">
+    <div class="modal-head"><h2>Record a store price</h2><button class="close" onclick="closeModal()">✕</button></div>
+    <div class="modal-product">
+      <div class="mini-icon" id="modalEmoji">🥫</div>
+      <div><strong id="modalName">Product name</strong><small id="modalSize">Product size</small></div>
+    </div>
     <div class="field"><label>Price you saw (₱)</label><input id="priceInput" type="number" min="0.01" step="0.01" placeholder="Example: 45.50"></div>
     <div class="field"><label>Store</label><select id="storeSelect"></select></div>
-    <div class="field"><label>Or add another store</label><input id="customStore" placeholder="Enter store name (optional)"></div>
     <div class="field"><label>Date checked</label><input id="priceDate" type="date"></div>
-    <p class="field-note">Enter the price displayed at the store. This will be saved as your own price record.</p>
+    
     <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="savePrice()">Save price</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
+
 <script>
-// Products are loaded from the live product-search API.
 const products = [];
 let searchResults = [];
 
 const defaultStores=["SM Supermarket","Puregold","Robinsons Supermarket","WalterMart","7-Eleven","Local Grocery / Sari-sari Store"];
-const state={prices:[],favorites:[],list:[],purchases:[],budget:0,stores:[...defaultStores]};
+const state={
+  prices:[],favorites:[],list:[],purchases:[],budget:0,stores:[...defaultStores]
+};
 let activeCategory="All";
 let currentProductId=null;
 
@@ -262,7 +578,7 @@ function load(){
     state.list=Array.isArray(saved.list)?saved.list:[];
     state.purchases=Array.isArray(saved.purchases)?saved.purchases:[];
     state.budget=Number(saved.budget)||0;
-    state.stores=Array.isArray(saved.stores)?saved.stores:defaultStores;
+    state.stores=Array.isArray(saved.stores)&&saved.stores.length?saved.stores:defaultStores;
     const cached=Array.isArray(saved.externalProducts)?saved.externalProducts:[];
     products.splice(0,products.length,...cached);
   }catch(e){console.warn("Could not load saved data",e)}
@@ -293,20 +609,23 @@ function go(page){
   document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
   document.getElementById("page-"+page).classList.add("active");
   document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
-  const names={overview:"Overview",products:"Products",compare:"Compare prices",budget:"My budget",list:"Shopping list",favorites:"Favorites",history:"Purchase history",guide:"Shopping guide"};
+  const names={overview:"Overview",products:"Products",productinfo:"Product information",compare:"Compare prices",budget:"My budget",list:"Shopping list",favorites:"Favorites",history:"Purchase history",reports:"Spending report",guide:"Shopping guide",quiz:"Knowledge quiz"};
   document.getElementById("topTitle").textContent=names[page]||"SmartBuy";
   window.scrollTo({top:0,behavior:"smooth"});
   if(page==="compare")fillCompareSelects();
   if(page==="list")renderList();
   if(page==="favorites")renderFavorites();
   if(page==="history")renderHistory();
+  if(page==="productinfo")renderInfoCatalog("Household");
+  if(page==="reports")renderReports();
+  if(page==="quiz"&&!quizStarted)startQuiz();
 }
 document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>go(btn.dataset.page)));
 
 function productCard(p){
   const saved=state.favorites.includes(p.id);
   const photo=p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)} product photo" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.product-card').style.display='none'">` : '';
-  return `<article class="product-card"><div class="product-visual" style="background:#fff;border:1px solid var(--line);overflow:hidden">${photo}<button class="heart ${saved?"saved":""}" onclick="toggleFavorite(${p.id})" title="${saved?'Remove from favorites':'Save to favorites'}">${saved?"♥":"♡"}</button></div><div class="product-category">${escapeHTML(p.category||'Product')}</div><div class="product-name">${escapeHTML(p.name)}</div><div class="product-size">${escapeHTML(p.brand||p.store||'Product listing')}${p.size?' · '+escapeHTML(p.size):''}</div><div class="product-actions"><button class="btn btn-primary btn-small" onclick="addToList(${p.id})">＋ Add to my list</button><button class="btn btn-soft btn-small" onclick="toggleFavorite(${p.id})">${saved?'♥ Saved':'♡ Save'}</button></div><button class="btn btn-outline btn-small price-entry" onclick="openPriceModal(${p.id})">＋ Enter store price</button>${p.link?`<a href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small" style="display:flex;margin-top:8px;text-decoration:none">View product ↗</a>`:''}</article>`;
+  return `<article class="product-card"><div class="product-visual" style="background:#fff;border:1px solid var(--line);overflow:hidden">${photo}<button class="heart ${saved?"saved":""}" onclick="toggleFavorite(${p.id})" title="${saved?'Remove from favorites':'Save to favorites'}">${saved?"♥":"♡"}</button></div><div class="product-category">${escapeHTML(p.category||'Product')}</div><div class="product-name">${escapeHTML(p.name)}</div><div class="product-size">${escapeHTML(p.brand||p.store||'Product listing')}${p.size?' · '+escapeHTML(p.size):''}</div><div class="product-actions"><button class="btn btn-primary btn-small" onclick="addToList(${p.id})">＋ Add to my list</button><button class="btn btn-soft btn-small" onclick="toggleFavorite(${p.id})">${saved?'♥ Saved':'♡ Save'}</button></div><button class="btn btn-outline btn-small" onclick="showProductInfo(${p.id})">ⓘ Product details</button><button class="btn btn-outline btn-small price-entry" onclick="openPriceModal(${p.id})">＋ Enter store price</button>${p.link?`<a href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small" style="display:flex;margin-top:8px;text-decoration:none">View product ↗</a>`:''}</article>`;
 }
 function renderProducts(){
   let arr=[...products];
@@ -314,8 +633,6 @@ function renderProducts(){
   arr.sort((a,b)=>a.name.localeCompare(b.name));
   document.getElementById("allProducts").innerHTML=arr.length?arr.map(productCard).join(""):emptyHTML("Search for a product","Type a product name or brand above. Product photos will appear here.");
 }
-
-// Ready-made Filipino household and personal-care products with common brand variants.
 const READY_CATALOG = {
   "Laundry detergent": ["Ariel", "Tide", "Surf", "Breeze", "Perla", "Champion", "Wings"],
   "Dishwashing liquid": ["Joy", "Axion", "Smart", "Mr. Clean", "Lysol"],
@@ -339,7 +656,7 @@ const READY_CATALOG = {
   "Body wash": ["Dove", "Bioderm", "Palmolive", "Safeguard", "Old Spice", "Johnson's", "Cetaphil"]
 };
 function runReadySearch(category,brand){
-  const q=`${brand} ${category} Philippines product`;
+  const q=`${brand} ${category} Philippines product`; 
   document.getElementById('productSearch').value=q;
   searchProducts();
   document.getElementById('productSearchStatus').scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -355,15 +672,10 @@ function renderReadyCatalog(){
 }
 function quickSearch(query){document.getElementById('productSearch').value=query;searchProducts();}
 
-// Supabase Edge Function connection. Keep private API secrets on the server.
 const PRODUCT_SEARCH_FUNCTION_URL = "https://civfrolphkwlidzmzxup.supabase.co/functions/v1/search-products";
 const SUPABASE_ANON_KEY = "sb_publishable_o4BQDT2RfYTI-ySC6fM-Ow_6w9cJpU7";
 let productSearchBusy=false;
-function makeProductId(item,index){
-  const key=String(item.link||item.name||index);let h=2166136261;
-  for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}
-  return 1000000000+(h>>>0);
-}
+function makeProductId(item,index){const key=String(item.link||item.name||index);let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619)}return 1000000000+(h>>>0)}
 async function searchProducts(){
   const input=document.getElementById('productSearch'),query=input.value.trim(),status=document.getElementById('productSearchStatus');
   if(query.length<2){status.innerHTML='<div class="empty"><h3>Enter a product name</h3><p>Use at least 2 characters to search.</p></div>';return;}
@@ -371,32 +683,18 @@ async function searchProducts(){
   if(!PRODUCT_SEARCH_FUNCTION_URL||!SUPABASE_ANON_KEY){status.innerHTML='<div class="empty"><h3>Search is not configured</h3><p>Please check the product search connection.</p></div>';return;}
   productSearchBusy=true;status.innerHTML='<div class="empty"><h3>Searching product listings…</h3><p>Finding matching products and available photos.</p></div>';
   try{
-    const response=await fetch(PRODUCT_SEARCH_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${SUPABASE_ANON_KEY}`},body:JSON.stringify({query,num:30})});
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error||`Search failed (${response.status})`);
+    const response=await fetch(PRODUCT_SEARCH_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${SUPABASE_ANON_KEY}`},body:JSON.stringify({query, num:30})});
+    const data=await response.json();if(!response.ok)throw new Error(data.error||`Search failed (${response.status})`);
     const rows=Array.isArray(data.products)?data.products:[];
-    const normalized=rows.filter(x=>x.image||x.thumbnail||x.image_url||x.photo).map((x,i)=>({
-      id:makeProductId(x,i),name:String(x.name||x.title||'Unnamed product'),
-      brand:String(x.brand||x.manufacturer||x.store||x.source||'Brand not listed'),
-      category:String(x.category||'Search results'),size:String(x.size||x.package_size||''),
-      emoji:'',image:x.image||x.thumbnail||x.image_url||x.photo,price:'',
-      store:x.store||x.source||'',link:x.link||x.product_link||x.url||'',
-      rating:x.rating||null,reviews:x.reviews||null,external:true
-    }));
+    const normalized=rows.filter(x=>x.image||x.thumbnail||x.image_url||x.photo).map((x,i)=>({id:makeProductId(x,i),name:String(x.name||x.title||'Unnamed product'),brand:String(x.brand||x.manufacturer||x.store||x.source||'Brand not listed'),category:String(x.category||'Search results'),size:String(x.size||x.package_size||''),emoji:'',image:x.image||x.thumbnail||x.image_url||x.photo,price:'',store:x.store||x.source||'',link:x.link||x.product_link||x.url||'',rating:x.rating||null,reviews:x.reviews||null,external:true}));
     searchResults=normalized;
-    normalized.forEach(item=>{
-      const index=products.findIndex(p=>p.id===item.id);
-      if(index>=0)products[index]=item;else products.push(item);
-    });
+    normalized.forEach(item=>{const index=products.findIndex(p=>p.id===item.id);if(index>=0)products[index]=item;else products.push(item)});
     state.externalProducts=products;
     try{localStorage.setItem('smartbuy-v3',JSON.stringify(state))}catch(e){console.warn('Product cache could not be saved',e)}
     activeCategory='All';renderCategories();renderProducts();renderOverview();
-    status.innerHTML=normalized.length
-      ?`<div class="field-note" style="margin-bottom:10px">Found ${normalized.length} matching products with real product photos for “${escapeHTML(query)}”. Add the price you see in your own store using Enter store price.</div>`
-      :'<div class="empty"><h3>No product photos found</h3><p>Try another brand or product name. SmartBuy only displays results that include an actual product image.</p></div>';
-  }catch(error){
-    status.innerHTML=`<div class="empty"><h3>Could not search products</h3><p>${escapeHTML(error.message||'Check your internet connection and API settings.')}</p></div>`;
-  }finally{productSearchBusy=false;}
+    status.innerHTML=normalized.length?`<div class="field-note" style="margin-bottom:10px">Found ${normalized.length} matching products with real product photos for “${escapeHTML(query)}”. Add the price you see in your own store using Enter store price.</div>`:'<div class="empty"><h3>No product photos found</h3><p>Try another brand or product name. SmartBuy only displays results that include an actual product image.</p></div>';
+  }catch(error){status.innerHTML=`<div class="empty"><h3>Could not search products</h3><p>${escapeHTML(error.message||'Check your internet connection and API settings.')}</p></div>`}
+  finally{productSearchBusy=false;}
 }
 function renderCategories(){
   const cats=products.length?["All",...new Set(products.map(p=>p.category).filter(Boolean))]:[];
@@ -422,24 +720,24 @@ function openPriceModal(id){
   document.getElementById("modalName").textContent=p.name;
   document.getElementById("modalSize").textContent=p.brand+" · "+p.size;
   document.getElementById("priceInput").value="";
-  document.getElementById("customStore").value="";
   document.getElementById("priceDate").value=new Date().toISOString().slice(0,10);
   fillStoreSelect();
   document.getElementById("priceModal").classList.add("show");
 }
 function fillStoreSelect(){
-  document.getElementById("storeSelect").innerHTML=state.stores.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
+  const options=state.stores.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
+  document.getElementById("storeSelect").innerHTML=options;
+  const purchaseStore=document.getElementById("manualPurchaseStore");
+  if(purchaseStore)purchaseStore.innerHTML=options;
 }
 function closeModal(){document.getElementById("priceModal").classList.remove("show")}
 function savePrice(){
   const price=Number(document.getElementById("priceInput").value);
-  const custom=document.getElementById("customStore").value.trim();
-  const store=custom||document.getElementById("storeSelect").value;
+  const store=document.getElementById("storeSelect").value;
   const date=document.getElementById("priceDate").value;
   if(!price||price<=0){toast("Please enter a valid price");return}
   if(!store){toast("Please select a store");return}
   if(!date){toast("Please select a date");return}
-  if(custom&&!state.stores.includes(custom))state.stores.push(custom);
   state.prices.push({id:Date.now(),productId:currentProductId,price,store,date});
   persist();closeModal();toast("Store price saved");
 }
@@ -493,18 +791,32 @@ function renderStoreComparison(){
   const entries=state.prices.filter(x=>x.productId===id).sort((a,b)=>a.price-b.price);
   const host=document.getElementById("storeComparison");
   if(!entries.length){host.innerHTML=emptyHTML("No saved prices","Record prices for this product at different stores.");return}
+  const best=entries[0];
   host.innerHTML=`<div class="list-row"><div class="mini-icon">${p.emoji}</div><div class="row-info"><strong>${p.name}</strong><small>${entries.length} saved price record(s)</small></div></div>`+
-    entries.map((x,i)=>`<div class="list-row"><div class="row-info"><strong>${escapeHTML(x.store)} ${i===0?'<span class="badge">Lowest recorded</span>':''}</strong><small>Checked ${x.date}</small></div><div class="row-price">${money(x.price)}</div></div>`).join("");
+    entries.map((x,i)=>`<div class="list-row">
+      <div class="row-info"><strong>${escapeHTML(x.store)} ${i===0?'<span class="badge">Lowest recorded</span>':''}</strong><small>Checked ${x.date}</small></div>
+      <div class="row-price">${money(x.price)}</div>
+    </div>`).join("");
+}
+function getUnitCost(item,price){
+  if(price===null||!item.size)return null;
+  const match=String(item.size).match(/(\d+(?:\.\d+)?)\s*(ml|l|g|kg|pcs?|pieces?)\b/i);
+  if(!match)return null;
+  let amount=Number(match[1]),unit=match[2].toLowerCase();
+  if(unit==='l'){amount*=1000;unit='ml'}
+  if(unit==='kg'){amount*=1000;unit='g'}
+  if(unit.startsWith('piece')||unit==='pc')unit='piece';
+  return amount>0?{cost:price/amount,unit}:null;
 }
 function renderProductComparison(){
   const a=product(document.getElementById("compareA").value);
   const b=product(document.getElementById("compareB").value);
   if(!a||!b)return;
-  const pa=lowestPrice(a.id),pb=lowestPrice(b.id);
-  document.getElementById("productComparison").innerHTML=`
-    <div class="list-row"><div class="mini-icon">${a.emoji}</div><div class="row-info"><strong>${a.name}</strong><small>${a.size}</small></div><div class="row-price">${pa===null?"No price":money(pa)}</div></div>
-    <div class="list-row"><div class="mini-icon">${b.emoji}</div><div class="row-info"><strong>${b.name}</strong><small>${b.size}</small></div><div class="row-price">${pb===null?"No price":money(pb)}</div></div>
-    <p class="field-note" style="margin-top:12px">These are the lowest saved prices, not verified live prices. Check that product sizes and quantities are comparable before choosing.</p>`;
+  const pa=lowestPrice(a.id),pb=lowestPrice(b.id),ua=getUnitCost(a,pa),ub=getUnitCost(b,pb);
+  const row=(item,price,unit)=>`<div class="list-row"><div class="row-info"><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.size||'Size not listed')}${unit?' · '+money(unit.cost)+' per '+unit.unit:''}</small></div><div class="row-price">${price===null?'No price':money(price)}</div></div>`;
+  let result='';
+  if(ua&&ub&&ua.unit===ub.unit)result=ua.cost<ub.cost?`${escapeHTML(a.name)} has the lower cost per ${ua.unit}.`:ua.cost>ub.cost?`${escapeHTML(b.name)} has the lower cost per ${ub.unit}.`:'Both have the same cost per unit.';
+  document.getElementById("productComparison").innerHTML=row(a,pa,ua)+row(b,pb,ub)+(result?`<div class="info-block"><strong>${result}</strong></div>`:'');
 }
 function saveBudget(){
   const n=Number(document.getElementById("budgetInput").value);
@@ -524,10 +836,12 @@ function renderBudget(){
   document.getElementById("budgetListCount").textContent=state.list.filter(x=>!x.done).length;
 }
 function recordPurchase(id){
-  const p=product(id);const entry=latestPrice(id);const price=entry?entry.price:0;
+  const p=product(id);
+  const entry=latestPrice(id);
+  const price=entry?entry.price:0;
   if(!entry){toast("Record a store price first");return}
   if(!confirm("Record "+p.name+" as a purchase for "+money(price)+" at "+entry.store+"?"))return;
-  state.purchases.push({id:Date.now(),productId:id,price,store:entry.store,date:new Date().toISOString().slice(0,10)});
+  state.purchases.push({id:Date.now(),productId:id,name:p.name,category:guideForName(p.name).group,price,quantity:1,store:entry.store,date:new Date().toISOString().slice(0,10)});
   persist();toast("Purchase recorded");
 }
 function renderHistory(){
@@ -536,7 +850,7 @@ function renderHistory(){
   document.getElementById("historyCount").textContent=arr.length+" records";
   tbody.innerHTML=arr.map(x=>{
     const p=product(x.productId);
-    return `<tr><td><strong>${p?p.name:"Product"}</strong></td><td>${escapeHTML(x.store)}</td><td>${x.date}</td><td><strong>${money(x.price)}</strong></td><td><button class="btn btn-danger btn-small" onclick="deletePurchase(${x.id})">Delete</button></td></tr>`;
+    return `<tr><td><strong>${p?p.name:(x.name||"Product")}</strong></td><td>${escapeHTML(x.store)}</td><td>${x.date}</td><td><strong>${money(x.price)}</strong></td><td><button class="btn btn-danger btn-small" onclick="deletePurchase(${x.id})">Delete</button></td></tr>`;
   }).join("");
   document.getElementById("historyEmpty").innerHTML=arr.length?"":emptyHTML("No purchases recorded","Record a purchase from a product's saved price.");
 }
@@ -547,6 +861,51 @@ function deletePurchase(id){
 function escapeHTML(value){
   return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+const PRODUCT_GUIDE={
+"Laundry detergent":{group:"Household",ingredients:"Surfactants (such as anionic surfactants), enzymes, fragrance, and builders such as sodium carbonate may be present.",health:"Some formulas may irritate skin or eyes. Avoid swallowing and follow label directions; keep away from children.",environment:"Surfactants and fragrance ingredients enter wastewater. Use the recommended amount and choose refill or concentrated options when suitable."},
+"Dishwashing liquid":{group:"Household",ingredients:"Common ingredients include surfactants, preservatives, salts, and fragrance.",health:"May cause skin or eye irritation, especially with prolonged contact. Rinse hands and follow label directions.",environment:"Surfactants flow into wastewater. Avoid excess use and choose refill packs where available."},
+"Bleach":{group:"Household",ingredients:"Many household bleaches use sodium hypochlorite as the active ingredient.",health:"Can irritate or burn skin and eyes and may release dangerous gases when mixed with acids, ammonia, or other cleaners. Never mix cleaning products.",environment:"Chlorine-based products can affect aquatic environments if improperly released. Use only as directed and never pour concentrated product into waterways."},
+"Fabric conditioner":{group:"Household",ingredients:"Often contains cationic surfactants (such as quaternary ammonium compounds), fragrance, and preservatives.",health:"Fragrance may trigger irritation or sensitivity in some people. Follow dosing directions.",environment:"Some surfactants and fragrance components may persist in wastewater. Avoid overdosing and consider fragrance-free options."},
+"Toilet cleaner":{group:"Household",ingredients:"May contain hydrochloric acid, sulfamic acid, or other acids; some products use bleach-based ingredients instead.",health:"Can cause serious skin and eye irritation or burns. Never mix with bleach or other cleaners; use ventilation and protective directions on the label.",environment:"Acidic or disinfecting ingredients can affect aquatic life if released untreated. Use the smallest effective amount."},
+"All-purpose cleaner":{group:"Household",ingredients:"May contain surfactants, solvents, preservatives, fragrance, or disinfecting agents depending on the formula.",health:"Can irritate skin, eyes, or airways. Read warnings and do not mix with other cleaners.",environment:"Some ingredients enter wastewater. Choose products with clear ingredient information and use only the amount needed."},
+"Floor cleaner":{group:"Household",ingredients:"Common components include surfactants, solvents, fragrance, and sometimes disinfecting agents.",health:"May irritate skin or eyes; keep wet floors and cleaning solutions away from children and pets.",environment:"Cleaning agents enter wastewater. Follow dilution directions and avoid unnecessary excess."},
+"Glass cleaner":{group:"Household",ingredients:"May contain alcohols such as isopropanol, solvents, surfactants, and ammonia in some formulas.",health:"Spray mist can irritate eyes or airways. Use with ventilation and avoid inhaling mist.",environment:"Volatile solvents can contribute to air emissions. Use sparingly and consider refillable spray bottles."},
+"Air freshener":{group:"Household",ingredients:"Often contains fragrance mixtures and, for aerosols, propellants; some products use solvents.",health:"Fragrance and aerosol mist may trigger headaches, allergies, or respiratory irritation in sensitive people.",environment:"Aerosols and volatile compounds can affect indoor and outdoor air. Ventilate and address odor sources instead of overusing fragrance."},
+"Insect repellent":{group:"Household",ingredients:"Some repellents use DEET, picaridin, or plant-derived active ingredients such as oil of lemon eucalyptus.",health:"Use only as directed on the label. Avoid eyes, mouth, broken skin, and use on children according to age-specific label instructions.",environment:"Some active ingredients can affect aquatic organisms. Do not apply near waterways and dispose of containers properly."},
+"Shampoo":{group:"Personal care",ingredients:"Often includes cleansing surfactants such as sodium laureth sulfate, cocamidopropyl betaine, conditioning agents, preservatives, and fragrance.",health:"Some ingredients or fragrances may irritate sensitive skin or eyes. Stop use if irritation occurs.",environment:"Surfactants and fragrance ingredients enter wastewater. Use only the amount needed and consider refill packaging."},
+"Conditioner":{group:"Personal care",ingredients:"Common components include cationic conditioning agents, silicones, fatty alcohols, preservatives, and fragrance.",health:"Fragrance or preservatives may irritate sensitive skin in some users. Avoid eye contact.",environment:"Some conditioning agents and silicones may be slow to break down. Use the recommended amount and reduce packaging waste."},
+"Bath soap":{group:"Personal care",ingredients:"May contain soap salts or synthetic surfactants, moisturizers, fragrance, and preservatives.",health:"Can dry or irritate skin depending on formula and individual sensitivity. Choose a suitable product and stop use if irritation occurs.",environment:"Surfactants and packaging contribute to wastewater and waste. Consider bar formats or recyclable packaging where practical."},
+"Toothpaste":{group:"Personal care",ingredients:"Many toothpastes contain fluoride compounds such as sodium fluoride or sodium monofluorophosphate, abrasives, and flavoring.",health:"Use the amount recommended for your age. Do not swallow toothpaste; follow dental guidance for young children.",environment:"Packaging creates waste and excess toothpaste can enter wastewater. Use the recommended pea-sized amount for children when advised by dental guidance."},
+"Deodorant":{group:"Personal care",ingredients:"May contain fragrance, antimicrobial ingredients, or aluminum salts in antiperspirant products.",health:"Fragrance and some ingredients may irritate skin, especially after shaving. Stop use if a rash develops.",environment:"Aerosol propellants and packaging contribute to environmental impacts. Consider refillable or non-aerosol formats if suitable."},
+"Body lotion":{group:"Personal care",ingredients:"Common ingredients include humectants such as glycerin, emollients, occlusives, preservatives, and fragrance.",health:"Fragrance or preservatives may irritate sensitive skin. Patch test new products if you are prone to reactions.",environment:"Packaging and rinse-off residues contribute to waste and wastewater. Use only what is needed and choose recyclable packaging."},
+"Facial cleanser":{group:"Personal care",ingredients:"May contain surfactants, humectants, preservatives, and active ingredients such as salicylic acid depending on the product.",health:"Some active ingredients can cause dryness or irritation. Follow label directions and avoid combining products in ways the label warns against.",environment:"Surfactants and packaging contribute to wastewater and waste. Use the recommended amount and avoid unnecessary single-use packaging."},
+"Sunscreen":{group:"Personal care",ingredients:"Uses UV filters such as zinc oxide, titanium dioxide, or organic UV filters; formulas vary by product.",health:"Use as directed and reapply according to the label. Stop use if irritation occurs; sunscreen helps reduce UV exposure when used correctly.",environment:"Some UV filters may affect aquatic ecosystems. Avoid releasing sunscreen directly into waterways and follow local environmental guidance."},
+"Hand sanitizer":{group:"Personal care",ingredients:"Many alcohol-based sanitizers use ethyl alcohol (ethanol) or isopropyl alcohol as the active ingredient.",health:"Flammable until dry and may irritate eyes. Keep away from flames and supervise young children; do not swallow.",environment:"Alcohol evaporates readily, while plastic bottles create waste. Use the amount needed and dispose of containers responsibly."},
+"Body wash":{group:"Personal care",ingredients:"Usually contains surfactants, moisturizers, preservatives, and fragrance.",health:"May irritate sensitive skin or eyes. Rinse thoroughly and stop use if irritation occurs.",environment:"Surfactants and plastic packaging contribute to environmental impacts. Use a moderate amount and consider refill packs."}
+};
+function guideForName(name){const low=(name||'').toLowerCase();for(const key of Object.keys(PRODUCT_GUIDE))if(low.includes(key.toLowerCase()))return PRODUCT_GUIDE[key];return {group:'Product',ingredients:'Check the product label for active ingredients and the full ingredient list. Formulas vary by brand and variant.',health:'Follow all directions and warnings printed on the package. Avoid use if you experience irritation or an allergic reaction.',environment:'Consider the product amount, packaging, refill options, and proper disposal. Environmental effects depend on the exact formula.'};}
+function renderInfoCatalog(group,btn){if(btn){document.querySelectorAll('#page-productinfo .chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}const entries=Object.entries(PRODUCT_GUIDE).filter(([k,v])=>v.group===group);document.getElementById('infoCatalog').innerHTML=entries.map(([name,d])=>`<article class="panel"><div class="eyebrow">${d.group}</div><h2>${name}</h2><div class="info-block"><h3>Common active / notable ingredients</h3><p>${d.ingredients}</p></div><div class="info-block"><h3>Potential human health effects</h3><p>${d.health}</p></div><div class="info-block"><h3>Environmental considerations</h3><p>${d.environment}</p></div></article>`).join('')}
+function showProductInfo(id){const p=product(id);if(!p)return;const d=guideForName(p.name+' '+(p.category||''));alert(`${p.name}\n\nIngredients: ${d.ingredients}\n\nPotential health effects: ${d.health}\n\nEnvironmental impact: ${d.environment}\n\nNote: General product-category information only. Check the exact package label.`)}
+function addManualPurchase(){const name=document.getElementById('manualPurchaseName').value.trim(),category=document.getElementById('manualPurchaseCategory').value,amount=Number(document.getElementById('manualPurchaseAmount').value),quantity=Math.max(1,Number(document.getElementById('manualPurchaseQty').value)||1),store=document.getElementById('manualPurchaseStore').value,date=document.getElementById('manualPurchaseDate').value||new Date().toISOString().slice(0,10);if(!name||!Number.isFinite(amount)||amount<=0){toast('Enter a product name and valid amount');return}if(!store){toast('Choose a store');return}state.purchases.push({id:Date.now(),name,category,price:amount,quantity,store,date});persist();document.getElementById('manualPurchaseName').value='';document.getElementById('manualPurchaseAmount').value='';document.getElementById('manualPurchaseQty').value=1;toast('Purchase saved');renderReports()}
+function renderReports(){const vals=state.purchases.map(x=>Number(x.price)).filter(Number.isFinite),n=vals.length,sum=vals.reduce((a,b)=>a+b,0),sorted=[...vals].sort((a,b)=>a-b),mean=n?sum/n:0,median=n?(n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2):0,counts={};vals.forEach(v=>{const k=v.toFixed(2);counts[k]=(counts[k]||0)+1});const maxCount=Math.max(0,...Object.values(counts));const modes=maxCount>1?Object.keys(counts).filter(k=>counts[k]===maxCount).map(Number):[];const range=n?sorted[n-1]-sorted[0]:0,sd=n?Math.sqrt(vals.reduce((a,b)=>a+(b-mean)**2,0)/n):0;const units=state.purchases.reduce((a,x)=>a+Math.max(1,Number(x.quantity)||1),0);const stats=[['Total spent',money(sum)],['Purchases recorded',n],['Items purchased',units],['Mean',n?money(mean):'—'],['Median',n?money(median):'—'],['Mode',modes.length?modes.map(money).join(', '):'No mode'],['Range',n?money(range):'—'],['Standard deviation',n?money(sd):'—']];document.getElementById('reportStats').innerHTML=stats.map(([a,b])=>`<div class="report-stat"><small>${a}</small><strong>${b}</strong></div>`).join('');const cats={};state.purchases.forEach(x=>{const k=x.category||'Other';cats[k]=(cats[k]||0)+Number(x.price||0)});const max=Math.max(1,...Object.values(cats));document.getElementById('spendingChart').innerHTML=Object.keys(cats).length?Object.entries(cats).map(([k,v])=>`<div class="bar-row"><span>${k}</span><div class="bar-track"><div class="bar-fill" style="width:${v/max*100}%"></div></div><strong>${money(v)}</strong></div>`).join(''):'<p class="subtext">No purchases yet. Add a purchase to see your report.</p>';}
+const QUIZ=[
+{q:'Which product should never be mixed with ammonia or acidic cleaners?',a:['Laundry detergent','Bleach','Dishwashing liquid','Fabric conditioner'],c:1,e:'Bleach can release dangerous gases when mixed with ammonia or acids.'},
+{q:'What should you compare when choosing between two package sizes?',a:['Price per mL or gram','Bottle color','Brand popularity','Advertisement'],c:0,e:'Unit price shows how much each mL or gram costs.'},
+{q:'What is the safest way to use a cleaning product?',a:['Mix it with another cleaner','Use extra product','Follow the label directions','Transfer it to a drink bottle'],c:2,e:'Follow the label and keep products in their original containers.'},
+{q:'Where can you find the ingredients of a personal care product?',a:['On its product label','On the store receipt','On the shelf color tag','On the shopping bag'],c:0,e:'Check the ingredient list on the package.'},
+{q:'Which ingredient is commonly used as an antibacterial active ingredient in some hand sanitizers?',a:['Glycerin','Ethanol','Fragrance','Colorant'],c:1,e:'Alcohols such as ethanol or isopropyl alcohol are active ingredients in many hand sanitizers.'},
+{q:'Which choice can help reduce packaging waste?',a:['Choose refill packs when practical','Buy extra single-use packs','Throw containers in waterways','Use more than needed'],c:0,e:'Refill packs and proper disposal can reduce packaging waste.'},
+{q:'What should you do if a product causes skin irritation?',a:['Use more of it','Ignore the warning','Stop using it and follow label advice','Mix it with another product'],c:2,e:'Stop using the product and follow its label guidance. Seek medical advice if needed.'},
+{q:'What does the median show in a spending report?',a:['The highest expense','The middle value after sorting','The total amount','The most repeated value'],c:1,e:'The median is the middle value in an ordered set of amounts.'},
+{q:'What does standard deviation describe?',a:['How spread out the amounts are','The store name','The number of products','The total quantity'],c:0,e:'Standard deviation describes how far values tend to vary from the mean.'},
+{q:'A ₱120 shampoo contains 350 mL. A ₱95 shampoo contains 250 mL. Which has the lower price per mL?',a:['₱120 for 350 mL','₱95 for 250 mL','They are equal','Cannot be compared'],c:0,e:'₱120 ÷ 350 ≈ ₱0.34/mL; ₱95 ÷ 250 = ₱0.38/mL.'}
+];let quizIndex=0,quizPoints=0,quizAnswered=false,quizStarted=false;
+function startQuiz(){quizStarted=true;quizIndex=0;quizPoints=0;renderQuiz()}
+function restartQuiz(){startQuiz();document.getElementById('quizRestart').style.display='none';document.getElementById('quizNext').style.display='none'}
+function renderQuiz(){const q=QUIZ[quizIndex];document.getElementById('quizProgress').textContent=`Question ${quizIndex+1} of ${QUIZ.length}`;document.getElementById('quizScore').textContent=`Score: ${quizPoints}`;document.getElementById('quizBar').style.width=((quizIndex+1)/QUIZ.length*100)+'%';document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizFeedback').textContent='';document.getElementById('quizOptions').innerHTML=q.a.map((a,i)=>`<button class="quiz-option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('');document.getElementById('quizNext').style.display='none';document.getElementById('quizRestart').style.display='none';quizAnswered=false}
+function answerQuiz(i){if(quizAnswered)return;quizAnswered=true;const q=QUIZ[quizIndex];if(i===q.c)quizPoints++;document.querySelectorAll('.quiz-option').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});document.getElementById('quizScore').textContent=`Score: ${quizPoints}`;document.getElementById('quizFeedback').textContent=(i===q.c?'Correct! ':'Not quite. ')+q.e;if(quizIndex<QUIZ.length-1)document.getElementById('quizNext').style.display='inline-flex';else{document.getElementById('quizNext').style.display='none';document.getElementById('quizRestart').style.display='inline-flex';document.getElementById('quizFeedback').textContent+=` Final score: ${quizPoints}/${QUIZ.length}.`}}
+function nextQuiz(){if(quizIndex<QUIZ.length-1){quizIndex++;renderQuiz()}}
+
 function renderOverview(){
   document.getElementById("statProducts").textContent=products.length;
   document.getElementById("statSearchResults").textContent=searchResults.length;
@@ -561,13 +920,23 @@ function renderOverview(){
   document.getElementById("featuredProducts").innerHTML=featured.length?featured.map(productCard).join(""):emptyHTML("No product searches yet","Open Products and search for any item to get started.");
 }
 function refreshAll(){
-  renderOverview();renderCategories();renderProducts();renderFavorites();renderList();renderBudget();renderHistory();
+  fillStoreSelect();
+  renderOverview();
+  renderCategories();
+  renderProducts();
+  renderFavorites();
+  renderList();
+  renderBudget();
+  renderHistory();
+  renderReports();
   if(document.getElementById("page-compare").classList.contains("active"))fillCompareSelects();
 }
 document.getElementById("todayText").textContent=new Date().toLocaleDateString("en-PH",{weekday:"short",month:"short",day:"numeric",year:"numeric"});
 load();
+document.getElementById("manualPurchaseDate").value=new Date().toISOString().slice(0,10);
 renderReadyCatalog();
 refreshAll();
+window.addEventListener("load",()=>setTimeout(()=>document.getElementById("loadingScreen").classList.add("hide"),850));
 </script>
 </body>
 </html>
